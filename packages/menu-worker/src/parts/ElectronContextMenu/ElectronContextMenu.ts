@@ -1,9 +1,10 @@
+import type { MenuEntry } from '../MenuEntry/MenuEntry.ts'
 import * as ElectronMenuItemFlags from '../ElectronMenuItemFlags/ElectronMenuItemFlags.ts'
 import * as MenuEntries from '../MenuEntries/MenuEntries.ts'
 import * as MenuItemFlags from '../MenuItemFlags/MenuItemFlags.ts'
 import * as RendererWorker from '../RendererWorker/RendererWorker.ts'
 
-const convertMenuItem = (menuItem: any): any => {
+const convertMenuItem = (menuItem: MenuEntry): Readonly<{ label?: string; type?: string }> => {
   const { flags, label } = menuItem
   switch (flags) {
     case MenuItemFlags.Separator:
@@ -17,11 +18,11 @@ const convertMenuItem = (menuItem: any): any => {
   }
 }
 
-const convertMenuItems = (menuItems: readonly any[]): readonly any[] => {
+const convertMenuItems = (menuItems: readonly MenuEntry[]): readonly Readonly<{ label?: string; type?: string }>[] => {
   return menuItems.map(convertMenuItem)
 }
 
-const getItem = (items: any, label: any): any => {
+const getItem = (items: readonly MenuEntry[], label: unknown): MenuEntry | undefined => {
   for (const item of items) {
     if (item.label === label) {
       return item
@@ -30,10 +31,13 @@ const getItem = (items: any, label: any): any => {
   return undefined
 }
 
-export const openContextMenu = async (x: any, y: any, id: any, ...args: readonly any[]): Promise<void> => {
+export const openContextMenu = async (x: number, y: number, id: MenuEntry['id'], ...args: readonly unknown[]): Promise<void> => {
   const entries = await MenuEntries.getMenuEntries(id, ...args)
   const electronMenuItems = convertMenuItems(entries)
-  const event = await RendererWorker.invoke('ElectronContextMenu.openContextMenu', electronMenuItems, x, y)
+  const event = (await RendererWorker.invoke('ElectronContextMenu.openContextMenu', electronMenuItems, x, y)) as Readonly<{
+    type: string
+    data?: string
+  }>
   if (event.type === 'close') {
     return
   }
@@ -42,5 +46,5 @@ export const openContextMenu = async (x: any, y: any, id: any, ...args: readonly
     return
   }
   const commandArgs = item.args || []
-  await RendererWorker.invoke(item.command, ...commandArgs)
+  await RendererWorker.invoke(item.command as string, ...commandArgs)
 }

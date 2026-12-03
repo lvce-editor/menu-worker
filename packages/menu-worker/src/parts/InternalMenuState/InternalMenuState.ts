@@ -1,3 +1,5 @@
+import type { MenuViewport } from '../GetMenuBounds/GetMenuBounds.ts'
+import type { MenuEntry } from '../MenuEntry/MenuEntry.ts'
 /* eslint-disable @typescript-eslint/prefer-readonly-parameter-types */
 // TODO lazyload menuEntries and use Command.execute (maybe)
 
@@ -7,10 +9,28 @@
 
 // TODO this code seems a bit too complicated, maybe it can be simplified
 
+export interface OpenMenu {
+  readonly args?: readonly unknown[]
+  readonly enterX?: number
+  readonly enterY?: number
+  readonly expanded?: boolean
+  focusedIndex: number
+  readonly id?: string | number
+  readonly items: readonly MenuEntry[]
+  readonly level: number
+  readonly openSubMenuToLeft?: boolean
+  readonly parentIndex?: number
+  readonly uid?: number
+  readonly viewport?: MenuViewport
+  readonly width?: number
+  readonly x: number
+  readonly y: number
+}
+
 interface State {
   enterTimeout: number
   latestTimeStamp: number
-  menus: any[]
+  menus: OpenMenu[]
 }
 const state: State = {
   enterTimeout: -1,
@@ -18,7 +38,7 @@ const state: State = {
   menus: [],
 }
 
-export const addMenuInternal = (menu: any): any => {
+export const addMenuInternal = (menu: OpenMenu): OpenMenu => {
   if (state.menus.length > 5) {
     throw new Error('too many menus')
   }
@@ -34,15 +54,15 @@ export const reset = (): void => {
   state.menus = []
 }
 
-export const get = (index: number): any => {
+export const get = (index: number): OpenMenu => {
   return state.menus[index]
 }
 
-export const set = (menus: any[]): void => {
+export const set = (menus: OpenMenu[]): void => {
   state.menus = menus
 }
 
-export const getAll = (): any[] => {
+export const getAll = (): OpenMenu[] => {
   return state.menus
 }
 

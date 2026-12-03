@@ -7,7 +7,7 @@ export const selectCurrent = async (): Promise<void> => {
     return
   }
   const menu = getCurrentMenu()
-  if (menu.focusedIndex < 0) {
+  if (!menu || menu.focusedIndex < 0) {
     return
   }
   await selectIndex(menu.level, menu.focusedIndex)

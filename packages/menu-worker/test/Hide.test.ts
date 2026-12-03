@@ -1,6 +1,6 @@
 import { beforeEach, expect, jest, test } from '@jest/globals'
 
-const invoke = jest.fn<(method: string, ...params: readonly any[]) => Promise<void>>(async () => {})
+const invoke = jest.fn<(method: string, ...params: readonly unknown[]) => Promise<void>>(async () => {})
 
 jest.unstable_mockModule('../src/parts/RendererProcess/RendererProcess.js', () => ({
   invoke,
@@ -11,7 +11,7 @@ const InternalMenuState = await import('../src/parts/InternalMenuState/InternalM
 
 beforeEach(() => {
   jest.clearAllMocks()
-  InternalMenuState.set([{}])
+  InternalMenuState.set([{ focusedIndex: -1, items: [], level: 0, x: 0, y: 0 }])
 })
 
 test('routes hide through the renderer worker compatibility adapter', async () => {

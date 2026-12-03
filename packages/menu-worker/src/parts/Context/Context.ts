@@ -1,4 +1,4 @@
-const contexts = Object.create(null)
+const contexts: Record<PropertyKey, unknown> = Object.create(null)
 
 // TODO all context keys should be numeric
 // comparing numbers is faster and more efficient than comparing strings every time
@@ -6,18 +6,18 @@ const contexts = Object.create(null)
 // e.g. map 'focus.explorer' -> 2
 // Context.get(1), Context.get(2)
 
-export const get = (key: any): any => {
+export const get = (key: PropertyKey): unknown => {
   return contexts[key]
 }
 
-export const getAll = (): any => {
+export const getAll = (): Readonly<Record<PropertyKey, unknown>> => {
   return contexts
 }
 
-export const set = (key: any, value: any): void => {
+export const set = (key: PropertyKey, value: unknown): void => {
   contexts[key] = value
 }
 
-export const remove = (key: any): void => {
+export const remove = (key: PropertyKey): void => {
   delete contexts[key]
 }

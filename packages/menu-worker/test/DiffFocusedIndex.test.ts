@@ -27,32 +27,14 @@ test('diffType', () => {
   expect(DiffFocusedIndex.diffType).toBe(DiffType.RenderFocusedIndex)
 })
 
-test('isEqual - same focusedIndex and isMenuOpen', () => {
-  const oldState = createMenuState(0, false)
-  const newState = createMenuState(0, false)
-  expect(DiffFocusedIndex.isEqual(oldState, newState)).toBe(true)
-})
-
-test('isEqual - different focusedIndex', () => {
-  const oldState = createMenuState(0, false)
-  const newState = createMenuState(1, false)
-  expect(DiffFocusedIndex.isEqual(oldState, newState)).toBe(false)
-})
-
-test('isEqual - different isMenuOpen', () => {
-  const oldState = createMenuState(0, false)
-  const newState = createMenuState(0, true)
-  expect(DiffFocusedIndex.isEqual(oldState, newState)).toBe(false)
-})
-
-test('isEqual - both different', () => {
-  const oldState = createMenuState(0, false)
-  const newState = createMenuState(1, true)
-  expect(DiffFocusedIndex.isEqual(oldState, newState)).toBe(false)
-})
-
-test('isEqual - same focusedIndex and isMenuOpen with different values', () => {
-  const oldState = createMenuState(5, true)
-  const newState = createMenuState(5, true)
-  expect(DiffFocusedIndex.isEqual(oldState, newState)).toBe(true)
+test.each([
+  ['same focused index and open state', 0, false, 0, false, true],
+  ['different focused index', 0, false, 1, false, false],
+  ['different open state', 0, false, 0, true, false],
+  ['different focused index and open state', 0, false, 1, true, false],
+  ['same focused index and open state with different values', 5, true, 5, true, true],
+] as const)('isEqual - %s', (_description, oldIndex, oldOpen, newIndex, newOpen, expected) => {
+  const oldState = createMenuState(oldIndex, oldOpen)
+  const newState = createMenuState(newIndex, newOpen)
+  expect(DiffFocusedIndex.isEqual(oldState, newState)).toBe(expected)
 })

@@ -1,7 +1,7 @@
+import type { MenuEntry } from '../MenuEntry/MenuEntry.ts'
 import * as Menu from '../Menu/Menu.ts'
 
-export const show = async (x: number, y: number, id: any, ...args: readonly any[]): Promise<void> => {
-  // @ts-ignore
+export const show = async (x: number, y: number, id: MenuEntry['id'], ...args: readonly unknown[]): Promise<void> => {
   await Menu.hide()
   // TODO handle error
   // TODO race condition
@@ -10,8 +10,7 @@ export const show = async (x: number, y: number, id: any, ...args: readonly any[
   // TODO what about separators?
 }
 
-export const show2 = async (uid: number, menuId: number, x: number, y: number, ...args: readonly any[]): Promise<void> => {
-  // @ts-ignore
+export const show2 = async (uid: number, menuId: number, x: number, y: number, ...args: readonly unknown[]): Promise<void> => {
   await Menu.hide()
   // TODO handle error
   // TODO race condition
@@ -20,8 +19,7 @@ export const show2 = async (uid: number, menuId: number, x: number, y: number, .
   // TODO what about separators?
 }
 
-export const show2Below = async (uid: number, menuId: number, x: number, y: number, ...args: readonly any[]): Promise<void> => {
-  // @ts-ignore
+export const show2Below = async (uid: number, menuId: number, x: number, y: number, ...args: readonly unknown[]): Promise<void> => {
   await Menu.hide()
   await Menu.show2Below(uid, menuId, x, y, /* mouseBlocking */ true, ...args)
 }

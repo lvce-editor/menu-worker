@@ -1,8 +1,8 @@
 import * as I18NString from '../I18NString/I18NString.ts'
 
 /**
- * @enum {string}
- */
+@enum {string}
+*/
 const UiStrings = {
   KillTerminal: 'Kill Terminal',
   NewTerminal: 'New Terminal',

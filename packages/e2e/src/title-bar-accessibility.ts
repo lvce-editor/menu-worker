@@ -22,15 +22,16 @@ import type { Test } from '@lvce-editor/test-with-playwright'
 // windows narrator says: "Clear recently opened, menu item, four of four"
 // orca says: "Clear recently opened"
 
-export const name = 'viewlet.title-bar-accessibility'
+export const name = 'title-bar-accessibility'
 
+// Skip reason: the remaining checks require manual testing with NVDA, Narrator, and Orca.
 export const skip = true
 
-export const test: Test = async ({ expect, FileSystem, Locator, Workspace }) => {
+export const test: Test = async ({ Command, expect, FileSystem, Locator }) => {
   const tmpDir = await FileSystem.getTmpDir()
   await FileSystem.writeFile(`${tmpDir}/test.txt`, 'div')
 
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
 
   const titleBar = Locator('#TitleBar')
   await expect(titleBar).toHaveAttribute('role', 'contentinfo')
@@ -48,11 +49,13 @@ export const test: Test = async ({ expect, FileSystem, Locator, Workspace }) => 
   const menu = Locator('.Menu')
   await expect(menu).toHaveCount(1)
 
-  const menuItemNewWindow = menu.locator('text=New Window')
+  const menuItemNewWindow = menu.locator('.MenuItem').nth(1)
+  await expect(menuItemNewWindow).toContainText('New Window')
   await menuItemNewWindow.hover()
   await expect(menuItemNewWindow).toHaveClass('Focused')
 
-  const menuItemOpenRecent = menu.locator('text=Open Recent')
+  const menuItemOpenRecent = menu.locator('.MenuItem').nth(4)
+  await expect(menuItemOpenRecent).toContainText('Open Recent')
   await menuItemOpenRecent.hover()
   await expect(menuItemOpenRecent).toHaveClass('Focused')
 
@@ -61,10 +64,12 @@ export const test: Test = async ({ expect, FileSystem, Locator, Workspace }) => 
   await expect(menuItemOpenRecent).toHaveAttribute('aria-expanded', 'true')
   await expect(menuItemOpenRecent).toHaveAttribute('aria-owns', 'Menu-1')
 
-  const subMenuItemClearRecentlyOpened = subMenu.locator('text=Clear Recently Opened')
+  const subMenuItemClearRecentlyOpened = subMenu.locator('.MenuItem').nth(3)
+  await expect(subMenuItemClearRecentlyOpened).toContainText('Clear Recently Opened')
   await subMenuItemClearRecentlyOpened.hover()
 
-  const menuItemExit = menu.locator('text=Exit')
+  const menuItemExit = menu.locator('.MenuItem').nth(5)
+  await expect(menuItemExit).toContainText('Exit')
   await menuItemExit.hover()
 
   await expect(menu).toHaveCount(1)

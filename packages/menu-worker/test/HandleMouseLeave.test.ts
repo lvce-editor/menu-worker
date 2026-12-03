@@ -15,17 +15,23 @@ jest.unstable_mockModule('../src/parts/RendererProcess/RendererProcess.ts', () =
 const RendererProcess = await import('../src/parts/RendererProcess/RendererProcess.ts')
 const { handleMouseLeave } = await import('../src/parts/HandleMouseLeave/HandleMouseLeave.ts')
 
+const item = { flags: 0, label: '' }
+
 test('clears the focused item in the menu that the pointer left', async () => {
   InternalMenuState.set([
     {
       focusedIndex: 2,
-      items: [{}, {}, {}],
+      items: [item, item, item],
       level: 0,
+      x: 0,
+      y: 0,
     },
     {
       focusedIndex: 1,
-      items: [{}, {}],
+      items: [item, item],
       level: 1,
+      x: 0,
+      y: 0,
     },
   ])
 
@@ -40,8 +46,10 @@ test('does nothing when the menu has no focused item', async () => {
   InternalMenuState.set([
     {
       focusedIndex: -1,
-      items: [{}],
+      items: [item],
       level: 0,
+      x: 0,
+      y: 0,
     },
   ])
 
