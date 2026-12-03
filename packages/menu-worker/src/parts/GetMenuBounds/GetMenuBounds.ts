@@ -1,3 +1,4 @@
+import type { MenuEntry } from '../MenuEntry/MenuEntry.ts'
 import { getMenuHeight } from '../GetMenuHeight/GetMenuHeight.ts'
 // TODO lazyload menuEntries and use Command.execute (maybe)
 import * as GetMenuMeasuredWidth from '../GetMenuMeasuredWidth/GetMenuMeasuredWidth.ts'
@@ -25,13 +26,17 @@ export interface MenuViewport {
 
 const unboundedViewport: MenuViewport = { height: Infinity, width: Infinity, x: 0, y: 0 }
 
-export const getMenuBounds = async (
-  x: number,
-  y: number,
-  items: readonly any[],
-  openBelow = false,
-  viewport: MenuViewport = unboundedViewport,
-): Promise<any> => {
+interface MenuBoundsOptions {
+  readonly items: readonly Pick<MenuEntry, 'flags' | 'label'>[]
+  readonly openBelow?: boolean
+  readonly viewport?: MenuViewport
+  readonly x: number
+  readonly y: number
+}
+
+export const getMenuBounds = async (options: MenuBoundsOptions): Promise<MenuViewport> => {
+  const { items, openBelow = false, viewport = unboundedViewport } = options
+  let { x, y } = options
   const menuWidth = await GetMenuMeasuredWidth.getMenuMeasuredWidth(items)
   const menuHeight = getMenuHeight(items)
   const right = viewport.x + viewport.width

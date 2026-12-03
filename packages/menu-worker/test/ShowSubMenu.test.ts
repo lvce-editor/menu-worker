@@ -2,10 +2,10 @@ import { beforeEach, expect, jest, test } from '@jest/globals'
 import * as InternalMenuState from '../src/parts/InternalMenuState/InternalMenuState.ts'
 import * as MenuItemFlags from '../src/parts/MenuItemFlags/MenuItemFlags.ts'
 
-const getMenuEntries = jest.fn(async (..._args: readonly any[]): Promise<any> => [])
-const getMenuEntries2 = jest.fn(async (..._args: readonly any[]): Promise<any> => [])
+const getMenuEntries = jest.fn(async (..._args: readonly unknown[]): Promise<unknown> => [])
+const getMenuEntries2 = jest.fn(async (..._args: readonly unknown[]): Promise<unknown> => [])
 const rendererInvoke = jest.fn()
-const getMenuMeasuredWidth = jest.fn(async (_items: readonly any[]): Promise<number> => 220)
+const getMenuMeasuredWidth = jest.fn(async (_items: readonly unknown[]): Promise<number> => 220)
 
 jest.unstable_mockModule('../src/parts/GetMenuMeasuredWidth/GetMenuMeasuredWidth.ts', () => ({
   getMenuMeasuredWidth,

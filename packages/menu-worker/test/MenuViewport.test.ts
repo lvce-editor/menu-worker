@@ -1,8 +1,8 @@
 import { beforeEach, expect, jest, test } from '@jest/globals'
 import * as InternalMenuState from '../src/parts/InternalMenuState/InternalMenuState.ts'
 
-const invoke = jest.fn(async (..._args: readonly any[]): Promise<any> => undefined)
-const getMenuEntriesWithKeyBindings2 = jest.fn(async (..._args: readonly any[]): Promise<any> => [{ label: 'Rename' }])
+const invoke = jest.fn(async (..._args: readonly unknown[]): Promise<unknown> => undefined)
+const getMenuEntriesWithKeyBindings2 = jest.fn(async (..._args: readonly unknown[]): Promise<unknown> => [{ label: 'Rename' }])
 jest.unstable_mockModule('../src/parts/RendererProcess/RendererProcess.ts', () => ({ invoke }))
 jest.unstable_mockModule('../src/parts/GetMenuEntriesWithKeyBindings/GetMenuEntriesWithKeyBindings.ts', () => ({ getMenuEntriesWithKeyBindings2 }))
 jest.unstable_mockModule('../src/parts/GetMenuMeasuredWidth/GetMenuMeasuredWidth.ts', () => ({

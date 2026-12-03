@@ -1,4 +1,5 @@
 import { RendererWorker } from '@lvce-editor/rpc-registry'
+import type { MenuEntry } from '../MenuEntry/MenuEntry.ts'
 import * as MenuEntriesEdit from '../MenuEntriesEdit/MenuEntriesEdit.ts'
 import * as MenuEntriesFile from '../MenuEntriesFile/MenuEntriesFile.ts'
 import * as MenuEntriesGo from '../MenuEntriesGo/MenuEntriesGo.ts'
@@ -23,16 +24,14 @@ const menus = [
   MenuEntriesOpenRecent,
 ]
 
-export const getMenus = (): any => {
+export const getMenus = (): readonly (typeof menus)[number][] => {
   return menus
 }
 
-export const getMenuEntries = async (id: any, ...args: any): Promise<any> => {
-  // @ts-ignore
+export const getMenuEntries = async (id: MenuEntry['id'], ...args: readonly unknown[]): Promise<readonly MenuEntry[]> => {
   return RendererWorker.invoke('Menu.getMenuEntries', id, ...args)
 }
 
-export const getMenuEntries2 = async (uid: number, menuId: number, ...args: readonly any[]): Promise<any> => {
-  // @ts-ignore
+export const getMenuEntries2 = async (uid: number, menuId: MenuEntry['id'], ...args: readonly unknown[]): Promise<readonly MenuEntry[]> => {
   return RendererWorker.invoke('Menu.getMenuEntries2', uid, menuId, ...args)
 }

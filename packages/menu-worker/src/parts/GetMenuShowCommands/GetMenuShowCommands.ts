@@ -1,3 +1,7 @@
+import type { MenuViewport } from '../GetMenuBounds/GetMenuBounds.ts'
+import type { OpenMenu } from '../InternalMenuState/InternalMenuState.ts'
+import type { MenuEntry } from '../MenuEntry/MenuEntry.ts'
+import type { RenderCommand } from '../RenderCommand/RenderCommand.ts'
 // TODO lazyload menuEntries and use Command.execute (maybe)
 import { getMenuBounds } from '../GetMenuBounds/GetMenuBounds.ts'
 import * as GetMenuVirtualDom from '../GetMenuVirtualDom/GetMenuVirtualDom.ts'
@@ -17,9 +21,15 @@ import * as RendererProcess from '../RendererProcess/RendererProcess.ts'
 
 // TODO more tests
 
-export const getMenuShowCommands = async (items: any, menuId: any, x: number, y: number, mouseBlocking = false): Promise<any> => {
-  const viewport = await RendererProcess.invoke('Menu.getViewport')
-  const bounds = await getMenuBounds(x, y, items, false, viewport)
+export const getMenuShowCommands = async (
+  items: readonly MenuEntry[],
+  menuId: MenuEntry['id'],
+  x: number,
+  y: number,
+  mouseBlocking = false,
+): Promise<Readonly<{ commands: RenderCommand; menu: OpenMenu; menus: readonly OpenMenu[] }>> => {
+  const viewport = await RendererProcess.invoke<MenuViewport>('Menu.getViewport')
+  const bounds = await getMenuBounds({ items, viewport, x, y })
   const menu = addMenuInternal({
     focusedIndex: -1,
     id: menuId,

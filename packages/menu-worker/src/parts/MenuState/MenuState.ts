@@ -1,3 +1,4 @@
+import type { OpenMenu } from '../InternalMenuState/InternalMenuState.ts'
 export interface MenuState {
   readonly focusedIndex: number
   readonly height: number
@@ -7,8 +8,8 @@ export interface MenuState {
   readonly labelFontWeight: number
   readonly labelLetterSpacing: number
   readonly labelPadding: number
-  readonly menus: readonly any[]
-  readonly titleBarEntries: readonly any[]
+  readonly menus: readonly Readonly<OpenMenu>[]
+  readonly titleBarEntries: readonly unknown[]
   readonly titleBarHeight: number
   readonly uid: number
   readonly width: number

@@ -1,6 +1,9 @@
+import type { RenderCommand } from '../RenderCommand/RenderCommand.ts'
 import { getCount, reset } from '../InternalMenuState/InternalMenuState.ts'
 
-export const getMenuHideCommands = async (restoreFocus = true): Promise<any> => {
+export const getMenuHideCommands = async (
+  restoreFocus = true,
+): Promise<Readonly<{ commands: RenderCommand | readonly []; newMenus: readonly [] }>> => {
   if (getCount() === 0) {
     return {
       commands: [],

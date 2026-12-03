@@ -20,7 +20,7 @@ export const getMenuItemDefaultDom = (menuItem: VisibleMenuItem): readonly Virtu
   if (isFocused) {
     className = MergeClassNames.mergeClassNames(className, ClassNames.MenuItemFocused)
   }
-  const dom: any[] = [
+  const dom: VirtualDomNode[] = [
     {
       childCount: 1,
       className,
@@ -31,7 +31,7 @@ export const getMenuItemDefaultDom = (menuItem: VisibleMenuItem): readonly Virtu
     text(label),
   ]
   if (key) {
-    dom[0].childCount++
+    dom[0] = { ...dom[0], childCount: 2 }
     const parsedKey = ParseKey.parseKey(key)
     const keyBindingsString = GetKeyBindingsString.getKeyBindingString(parsedKey.key, false, parsedKey.isCtrl, parsedKey.isShift, false)
     dom.push(keyBindingNode, text(keyBindingsString))

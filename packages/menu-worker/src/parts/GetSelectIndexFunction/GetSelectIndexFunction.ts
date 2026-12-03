@@ -1,11 +1,13 @@
 import { MenuItemFlags } from '@lvce-editor/constants'
+import type { OpenMenu } from '../InternalMenuState/InternalMenuState.ts'
+import type { MenuEntry } from '../MenuEntry/MenuEntry.ts'
 import { selectIndexDefault } from '../SelectIndexDefault/SelectIndexDefault.ts'
 import { selectIndexIgnore } from '../SelectIndexIgnore/SelectIndexIgnore.ts'
 import { selectIndexNone } from '../SelectIndexNone/SelectIndexNone.ts'
 import { selectIndexRestoreFocus } from '../SelectIndexRestoreFocus/SelectIndexRestoreFocus.ts'
 import { selectIndexSubMenu } from '../SelectIndexSubMenu/SelectIndexSubMenu.ts'
 
-export const getSelectIndexFunction = (flags: number): any => {
+export const getSelectIndexFunction = (flags: number): ((menu: Readonly<OpenMenu>, item: MenuEntry, index: number) => Promise<void>) => {
   switch (flags) {
     case MenuItemFlags.Checked:
       return selectIndexRestoreFocus
