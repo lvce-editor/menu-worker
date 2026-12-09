@@ -24,33 +24,31 @@ export const getHomeDir = (uri: string): string => {
   return match?.[0] || ''
 }
 
+const getSshTitle = (uri: string): string => {
+  if (!URL.canParse(uri)) {
+    return uri
+  }
+  const parsed = new URL(uri)
+  if (!parsed.host) {
+    return uri
+  }
+  try {
+    return `${decodeURIComponent(parsed.pathname) || '/'} [SSH: ${parsed.host}]`
+  } catch {
+    return uri
+  }
+}
+
 export const getTitle = (homeDir: string, uri: string): string => {
   if (!uri) {
     return ''
   }
   if (uri.startsWith('remote-ssh://')) {
-    if (!URL.canParse(uri)) {
-      return uri
-    }
-    const parsed = new URL(uri)
-    try {
-      if (parsed.host) {
-        return `${decodeURIComponent(parsed.pathname) || '/'} [SSH: ${parsed.host}]`
-      }
-    } catch {
-      return uri
-    }
+    return getSshTitle(uri)
   }
   const path = getPath(uri)
-  if (path !== uri) {
-    if (homeDir && startsWithHomeDir(homeDir, path)) {
-      return `~${path.slice(homeDir.length)}`
-    }
-    return path
+  if (homeDir && startsWithHomeDir(homeDir, path)) {
+    return `~${path.slice(homeDir.length)}`
   }
-  // TODO tree shake this out in web
-  if (homeDir && startsWithHomeDir(homeDir, uri)) {
-    return `~${uri.slice(homeDir.length)}`
-  }
-  return uri
+  return path
 }

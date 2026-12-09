@@ -11,7 +11,6 @@ import * as GetKeyBindings from '../GetKeyBindings/GetKeyBindings.ts'
 import { getMenuHideCommands } from '../GetMenuHideCommands/GetMenuHideCommands.ts'
 import * as GetMenuIds from '../GetMenuIds/GetMenuIds.ts'
 import { getMenuShowCommands } from '../GetMenuShowCommands/GetMenuShowCommands.ts'
-import { getTitleBarMenuEntries } from '../GetTitleBarMenuEntries/GetTitleBarMenuEntries.ts'
 import * as HandleContextMenu from '../HandleContextMenu/HandleContextMenu.ts'
 import { handleMessagePort } from '../HandleMessagePort/HandleMessagePort.ts'
 import { handleMouseEnter } from '../HandleMouseEnter/HandleMouseEnter.ts'
@@ -20,6 +19,7 @@ import { hide } from '../Hide/Hide.ts'
 import { hideSubMenus } from '../HideSubMenus/HideSubMenus.ts'
 import * as LoadContent from '../LoadContent/LoadContent.ts'
 import * as MenuEntries from '../MenuEntries/MenuEntries.ts'
+import * as MenuEntriesOpenRecent from '../MenuEntriesOpenRecent/MenuEntriesOpenRecent.ts'
 import * as Render2 from '../Render2/Render2.ts'
 import * as RenderEventListeners from '../RenderEventListeners/RenderEventListeners.ts'
 import * as SaveState from '../SaveState/SaveState.ts'
@@ -43,8 +43,8 @@ export const commandMap = {
   'Menu.getMenuEntries': GetMenuIds.getMenuEntries,
   'Menu.getMenuIds': GetMenuIds.getMenuIds,
   'Menu.getMenus': MenuEntries.getMenus,
+  'Menu.getOpenRecentMenuEntries': MenuEntriesOpenRecent.getOpenRecentMenuEntries,
   'Menu.getShowCommands': getMenuShowCommands,
-  'Menu.getTitleBarMenuEntries': getTitleBarMenuEntries,
   'Menu.handleContextMenu': HandleContextMenu.handleContextMenu,
   'Menu.handleMessagePort': handleMessagePort,
   'Menu.handleMouseEnter': handleMouseEnter,

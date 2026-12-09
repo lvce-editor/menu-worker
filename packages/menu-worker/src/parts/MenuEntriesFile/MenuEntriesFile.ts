@@ -1,4 +1,3 @@
-import { RendererWorker } from '@lvce-editor/rpc-registry'
 import type { MenuEntry } from '../MenuEntry/MenuEntry.ts'
 import * as FileStrings from '../FileStrings/FileStrings.ts'
 import * as MenuEntryId from '../MenuEntryId/MenuEntryId.ts'
@@ -6,37 +5,18 @@ import * as MenuEntrySeparator from '../MenuEntrySeparator/MenuEntrySeparator.ts
 import * as MenuItemFlags from '../MenuItemFlags/MenuItemFlags.ts'
 import * as PlatformType from '../PlatformType/PlatformType.ts'
 
-const getAutoSave = async (): Promise<string> => {
-  try {
-    return await RendererWorker.invoke('Preferences.get', 'files.autoSave')
-  } catch {
-    return 'off'
-  }
-}
+export const id = MenuEntryId.File
 
-const isAutoSaveEnabled = (autoSave: string): boolean => {
-  return autoSave !== 'off'
-}
-
-const getSaveFlags = (hasActiveTextEditor: boolean): number => {
-  if (hasActiveTextEditor) {
-    return MenuItemFlags.None
-  }
-  return MenuItemFlags.Disabled
-}
-
-export const getMenuEntries = async (platform: number, autoSave?: string, hasActiveTextEditor: boolean = false): Promise<readonly MenuEntry[]> => {
-  const autoSaveValue = autoSave ?? (await getAutoSave())
-  const saveFlags = getSaveFlags(hasActiveTextEditor)
+export const getMenuEntries = (platform: number): readonly MenuEntry[] => {
   const entries: MenuEntry[] = [
     {
-      command: 'Main.newFile',
+      command: '-1',
       flags: MenuItemFlags.None,
       id: 'newFile',
       label: FileStrings.newFile(),
     },
     {
-      command: 'Window.openNew',
+      command: /* Window.openNew */ 'Window.openNew',
       flags: MenuItemFlags.None,
       id: 'newWindow',
       label: FileStrings.newWindow(),
@@ -63,7 +43,7 @@ export const getMenuEntries = async (platform: number, autoSave?: string, hasAct
     MenuEntrySeparator.menuEntrySeparator,
     {
       command: 'Main.save',
-      flags: saveFlags,
+      flags: MenuItemFlags.Disabled,
       id: 'save',
       label: FileStrings.save(),
     },
@@ -72,20 +52,6 @@ export const getMenuEntries = async (platform: number, autoSave?: string, hasAct
       flags: MenuItemFlags.Disabled,
       id: 'saveAll',
       label: FileStrings.saveAll(),
-    },
-    MenuEntrySeparator.menuEntrySeparator,
-    {
-      command: 'Preferences.toggleAutoSave',
-      flags: isAutoSaveEnabled(autoSaveValue) ? MenuItemFlags.Checked : MenuItemFlags.Unchecked,
-      id: 'autoSave',
-      label: FileStrings.autoSave(),
-    },
-    MenuEntrySeparator.menuEntrySeparator,
-    {
-      command: 'Workspace.close',
-      flags: MenuItemFlags.RestoreFocus,
-      id: 'closeFolder',
-      label: FileStrings.closeFolder(),
     },
   ]
   if (platform === PlatformType.Electron) {
@@ -98,5 +64,3 @@ export const getMenuEntries = async (platform: number, autoSave?: string, hasAct
   }
   return entries
 }
-
-export const id = MenuEntryId.File

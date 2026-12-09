@@ -1,106 +1,41 @@
 import type { MenuEntry } from '../MenuEntry/MenuEntry.ts'
 import * as EditorStrings from '../EditorStrings/EditorStrings.ts'
 import * as MenuEntryId from '../MenuEntryId/MenuEntryId.ts'
-import { menuEntrySeparator } from '../MenuEntrySeparator/MenuEntrySeparator.ts'
 import * as MenuItemFlags from '../MenuItemFlags/MenuItemFlags.ts'
 
-const getCommandFlags = (hasActiveTextEditor: boolean): number => {
-  if (hasActiveTextEditor) {
-    return MenuItemFlags.RestoreEditorFocus
-  }
-  return MenuItemFlags.Disabled
-}
+export const id = MenuEntryId.Selection
 
-export const getMenuEntries = (hasActiveTextEditor: boolean = false): readonly MenuEntry[] => {
-  const commandFlags = getCommandFlags(hasActiveTextEditor)
+export const getMenuEntries = (): readonly MenuEntry[] => {
   return [
     {
       command: 'Editor.selectAll',
-      flags: commandFlags,
+      flags: MenuItemFlags.None,
       id: 'selectAll',
       label: EditorStrings.selectAll(),
     },
     {
-      command: 'Editor.expandSelection',
-      flags: commandFlags,
-      id: 'expandSelection',
-      label: EditorStrings.expandSelection(),
-    },
-    {
-      command: 'Editor.shrinkSelection',
-      flags: commandFlags,
-      id: 'shrinkSelection',
-      label: EditorStrings.shrinkSelection(),
-    },
-    menuEntrySeparator,
-    {
       command: 'Editor.copyLineUp',
-      flags: commandFlags,
+      flags: MenuItemFlags.None,
       id: 'copyLineUp',
       label: EditorStrings.copyLineUp(),
     },
     {
       command: 'Editor.copyLineDown',
-      flags: commandFlags,
+      flags: MenuItemFlags.None,
       id: 'copyLineDown',
       label: EditorStrings.copyLineDown(),
     },
     {
       command: 'Editor.moveLineUp',
-      flags: commandFlags,
+      flags: MenuItemFlags.Disabled,
       id: 'moveLineUp',
       label: EditorStrings.moveLineUp(),
     },
     {
       command: 'Editor.moveLineDown',
-      flags: commandFlags,
+      flags: MenuItemFlags.Disabled,
       id: 'moveLineDown',
       label: EditorStrings.moveLineDown(),
     },
-    {
-      command: 'Editor.duplicateSelection',
-      flags: commandFlags,
-      id: 'duplicateSelection',
-      label: EditorStrings.duplicateSelection(),
-    },
-    menuEntrySeparator,
-    {
-      command: 'Editor.addCursorAbove',
-      flags: commandFlags,
-      id: 'addCursorAbove',
-      label: EditorStrings.addCursorAbove(),
-    },
-    {
-      command: 'Editor.addCursorBelow',
-      flags: commandFlags,
-      id: 'addCursorBelow',
-      label: EditorStrings.addCursorBelow(),
-    },
-    {
-      command: 'Editor.addCursorsToLineEnds',
-      flags: commandFlags,
-      id: 'addCursorsToLineEnds',
-      label: EditorStrings.addCursorsToLineEnds(),
-    },
-    {
-      command: 'Editor.addNextOccurrence',
-      flags: commandFlags,
-      id: 'addNextOccurrence',
-      label: EditorStrings.addNextOccurrence(),
-    },
-    {
-      command: 'Editor.addPreviousOccurrence',
-      flags: commandFlags,
-      id: 'addPreviousOccurrence',
-      label: EditorStrings.addPreviousOccurrence(),
-    },
-    {
-      command: 'Editor.selectAllOccurrences',
-      flags: commandFlags,
-      id: 'selectAllOccurrences',
-      label: EditorStrings.selectAllOccurrences(),
-    },
   ]
 }
-
-export const id = MenuEntryId.Selection

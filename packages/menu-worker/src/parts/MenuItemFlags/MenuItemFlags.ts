@@ -13,5 +13,3 @@ export const Disabled = 5
 export const RestoreFocus = 6
 
 export const Ignore = 7
-
-export const RestoreEditorFocus = 8
