@@ -1,7 +1,7 @@
 import { getSelectIndexFunction } from '../GetSelectIndexFunction/GetSelectIndexFunction.ts'
 import { get } from '../InternalMenuState/InternalMenuState.ts'
 
-export const selectIndex = async (level: number, index: number): Promise<any> => {
+export const selectIndex = async (level: number, index: number): Promise<void> => {
   const menu = get(level)
   // TODO avoid assignment
   menu.focusedIndex = index

@@ -8,47 +8,42 @@ jest.unstable_mockModule('../src/parts/GetMenuMeasuredWidth/GetMenuMeasuredWidth
 
 const GetMenuBounds = await import('../src/parts/GetMenuBounds/GetMenuBounds.ts')
 
-test('positions menu with a five pixel gap when it opens to the left of target', async () => {
-  const bounds = await GetMenuBounds.getMenuBounds(200, 100, [
-    {
-      label: 'Sign Out',
-    },
-  ])
+const viewport = { height: 400, width: 500, x: 600, y: 80 }
+const items = [{ flags: 0, label: 'Sign Out' }]
 
-  expect(bounds).toEqual({
+test('keeps a menu beside its target within the owning viewport', async () => {
+  expect(await GetMenuBounds.getMenuBounds({ items, viewport, x: 700, y: 120 })).toEqual({
     height: 34,
     width: 150,
-    x: 45,
-    y: 66,
+    x: 700,
+    y: 120,
   })
 })
 
-test('keeps menu inside left edge', async () => {
-  const bounds = await GetMenuBounds.getMenuBounds(100, 100, [
-    {
-      label: 'Sign Out',
-    },
-  ])
+test('positions a menu to the left and above a target near the bottom right edge', async () => {
+  expect(await GetMenuBounds.getMenuBounds({ items, viewport, x: 1090, y: 470 })).toEqual({
+    height: 34,
+    width: 150,
+    x: 935,
+    y: 436,
+  })
+})
 
-  expect(bounds.x).toBe(0)
+test('clamps to the owning viewport, including when the menu is larger than it', async () => {
+  const bounds = await GetMenuBounds.getMenuBounds({ items, viewport: { ...viewport, height: 20, width: 100 }, x: 610, y: 90 })
+  expect(bounds.x).toBe(600)
+  expect(bounds.y).toBe(80)
 })
 
 test('positions a dropdown below its target', async () => {
-  const bounds = await GetMenuBounds.getMenuBounds(
-    200,
-    100,
-    [
-      {
-        label: 'Sign Out',
-      },
-    ],
-    true,
-  )
+  const bounds = await GetMenuBounds.getMenuBounds({ items, openBelow: true, viewport, x: 1090, y: 470 })
+  expect(bounds.x).toBe(935)
+  expect(bounds.y).toBe(470)
+})
 
-  expect(bounds).toEqual({
-    height: 34,
-    width: 150,
-    x: 45,
-    y: 100,
-  })
+test('uses refreshed viewport dimensions after a divider move', async () => {
+  const resized = { height: 300, width: 200, x: 900, y: 100 }
+  const bounds = await GetMenuBounds.getMenuBounds({ items, viewport: resized, x: 1000, y: 390 })
+  expect(bounds.x).toBe(900)
+  expect(bounds.y).toBe(356)
 })

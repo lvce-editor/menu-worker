@@ -1,3 +1,6 @@
+import type { OpenMenu } from '../InternalMenuState/InternalMenuState.ts'
+import type { MenuEntry } from '../MenuEntry/MenuEntry.ts'
+import { getMenuBounds } from '../GetMenuBounds/GetMenuBounds.ts'
 import { getMenuHeight } from '../GetMenuHeight/GetMenuHeight.ts'
 import { getMenuMeasuredWidth } from '../GetMenuMeasuredWidth/GetMenuMeasuredWidth.ts'
 import { getMenuVirtualDom } from '../GetMenuVirtualDom/GetMenuVirtualDom.ts'
@@ -7,7 +10,7 @@ import { MENU_WIDTH } from '../Menu/Menu.ts'
 import { getMenuEntries, getMenuEntries2 } from '../MenuEntries/MenuEntries.ts'
 import * as RendererProcess from '../RendererProcess/RendererProcess.ts'
 
-const getSubMenuItems = async (parentMenu: any, item: any): Promise<any> => {
+const getSubMenuItems = async (parentMenu: Readonly<OpenMenu>, item: MenuEntry): Promise<readonly MenuEntry[]> => {
   const args = item.args || parentMenu.args || []
   if (typeof parentMenu.uid === 'number') {
     return getMenuEntries2(parentMenu.uid, item.id, ...args)
@@ -15,8 +18,9 @@ const getSubMenuItems = async (parentMenu: any, item: any): Promise<any> => {
   return getMenuEntries(item.id, ...args)
 }
 
-const getOpenSubMenuToLeft = (parentMenu: any): boolean => {
-  return parentMenu.openSubMenuToLeft === true || parentMenu.args?.[0]?.openSubMenuToLeft === true
+const getOpenSubMenuToLeft = (parentMenu: Readonly<OpenMenu>): boolean => {
+  const options = parentMenu.args?.[0] as Readonly<{ openSubMenuToLeft?: boolean }> | undefined
+  return parentMenu.openSubMenuToLeft === true || options?.openSubMenuToLeft === true
 }
 
 export const showSubMenuAtEnter = async (level: number, index: number, enterX: number, enterY: number): Promise<void> => {
@@ -30,6 +34,11 @@ export const showSubMenuAtEnter = async (level: number, index: number, enterX: n
   const subMenuItems = await getSubMenuItems(parentMenu, item)
   const openSubMenuToLeft = getOpenSubMenuToLeft(parentMenu)
   const width = await getMenuMeasuredWidth(subMenuItems)
+  const parentWidth = parentMenu.width ?? MENU_WIDTH
+  const itemOffset = getMenuHeight(parentMenu.items.slice(0, index)) - 8
+  const requestedX = openSubMenuToLeft ? parentMenu.x - width : parentMenu.x + parentWidth
+  const bounds = await getMenuBounds({ items: subMenuItems, viewport: parentMenu.viewport, x: requestedX, y: parentMenu.y + itemOffset })
+  const x = openSubMenuToLeft || bounds.x === requestedX ? bounds.x : Math.max(parentMenu.viewport?.x ?? 0, parentMenu.x - width)
   const subMenu = addMenuInternal({
     args: item.args || parentMenu.args || [],
     enterX,
@@ -41,8 +50,10 @@ export const showSubMenuAtEnter = async (level: number, index: number, enterX: n
     openSubMenuToLeft,
     parentIndex: index,
     uid: parentMenu.uid,
-    x: openSubMenuToLeft ? Math.max(0, parentMenu.x - width) : parentMenu.x + MENU_WIDTH,
-    y: parentMenu.y + index * 25,
+    viewport: parentMenu.viewport,
+    width,
+    x,
+    y: bounds.y,
   })
   const height = getMenuHeight(subMenuItems)
   const visible = getVisible(subMenu.items, -1, false, subMenu.level)

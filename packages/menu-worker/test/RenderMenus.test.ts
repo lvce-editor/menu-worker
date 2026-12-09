@@ -1,9 +1,11 @@
 import { expect, test } from '@jest/globals'
+import type { OpenMenu } from '../src/parts/InternalMenuState/InternalMenuState.ts'
+import type { MenuEntry } from '../src/parts/MenuEntry/MenuEntry.ts'
 import type { MenuState } from '../src/parts/MenuState/MenuState.ts'
 import * as RenderMenus from '../src/parts/RenderMenus/RenderMenus.ts'
 import * as RenderMethod from '../src/parts/RenderMethod/RenderMethod.ts'
 
-const createMenuState = (menus: readonly any[], uid: number = 0): MenuState => {
+const createMenuState = (menus: MenuState['menus'], uid: number = 0): MenuState => {
   return {
     focusedIndex: 0,
     height: 0,
@@ -23,12 +25,14 @@ const createMenuState = (menus: readonly any[], uid: number = 0): MenuState => {
   }
 }
 
-const createMenu = (items: readonly any[], focusedIndex: number = -1, expanded: boolean = false, level: number = 0): any => {
+const createMenu = (items: readonly MenuEntry[], focusedIndex: number = -1, expanded: boolean = false, level: number = 0): OpenMenu => {
   return {
     expanded,
     focusedIndex,
     items,
     level,
+    x: 0,
+    y: 0,
   }
 }
 

@@ -1,22 +1,17 @@
+import type { KeyBinding } from '../KeyBinding/KeyBinding.ts'
 import * as Assert from '../Assert/Assert.ts'
 import * as Context from '../Context/Context.ts'
 import * as Logger from '../Logger/Logger.ts'
 import * as RendererProcess from '../RendererProcess/RendererProcess.ts'
 
 export const state = {
-  /**
-   * @type {Uint32Array}
-   */
   keyBindingIdentifiers: new Uint32Array(),
-  keyBindings: [],
-  keyBindingSets: Object.create(null),
-  /**
-   * @type {any}
-   */
-  matchingKeyBindings: [] as any[],
+  keyBindings: [] as readonly KeyBinding[],
+  keyBindingSets: Object.create(null) as Record<string, readonly KeyBinding[]>,
+  matchingKeyBindings: [] as readonly KeyBinding[],
 }
 
-export const getKeyBinding = (identifier: any): any => {
+export const getKeyBinding = (identifier: number): KeyBinding | undefined => {
   for (const keyBinding of state.matchingKeyBindings) {
     if (keyBinding.key === identifier) {
       return keyBinding
@@ -25,22 +20,22 @@ export const getKeyBinding = (identifier: any): any => {
   return undefined
 }
 
-const getKey = (keyBinding: any): any => {
+const getKey = (keyBinding: KeyBinding): number => {
   return keyBinding.key
 }
 
-const matchesContext = (keyBinding: any): boolean => {
+const matchesContext = (keyBinding: KeyBinding): boolean => {
   if (!keyBinding.when) {
     return true
   }
-  return Context.get(keyBinding.when)
+  return Boolean(Context.get(keyBinding.when))
 }
 
-const getMatchingKeyBindings = (keyBindingSets: any): any => {
+const getMatchingKeyBindings = (keyBindingSets: Readonly<Record<string, readonly KeyBinding[]>>): readonly KeyBinding[] => {
   return Object.values(keyBindingSets).toReversed().flat().filter(matchesContext)
 }
 
-const getAvailableKeyBindings = (keyBindings: any): any => {
+const getAvailableKeyBindings = (keyBindings: readonly KeyBinding[]): Uint32Array<ArrayBuffer> => {
   return new Uint32Array(keyBindings.map(getKey))
 }
 
@@ -52,7 +47,7 @@ export const update = async (): Promise<void> => {
   state.keyBindingIdentifiers = keyBindingIdentifiers
 }
 
-export const addKeyBindings = async (id: any, keyBindings: any): Promise<void> => {
+export const addKeyBindings = async (id: string, keyBindings: readonly KeyBinding[]): Promise<void> => {
   Assert.string(id)
   Assert.array(keyBindings)
   if (id in state.keyBindingSets) {
@@ -63,7 +58,7 @@ export const addKeyBindings = async (id: any, keyBindings: any): Promise<void> =
   await update()
 }
 
-export const removeKeyBindings = async (id: any): Promise<void> => {
+export const removeKeyBindings = async (id: string): Promise<void> => {
   const { keyBindingSets } = state
   if (!(id in keyBindingSets)) {
     Logger.warn(`cannot remove keybindings that are not registered: ${id}`)
@@ -73,6 +68,6 @@ export const removeKeyBindings = async (id: any): Promise<void> => {
   await update()
 }
 
-export const getKeyBindings = (): any => {
+export const getKeyBindings = (): readonly KeyBinding[] => {
   return state.keyBindings
 }

@@ -10,13 +10,10 @@ beforeEach(() => {
   jest.resetAllMocks()
 })
 
-jest.unstable_mockModule('../src/parts/RendererProcess/RendererProcess.js', () => {
-  return {
-    invoke: jest.fn(() => {
-      throw new Error('not implemented')
-    }),
-  }
+const invokeRenderer = jest.fn<(...args: readonly unknown[]) => Promise<unknown>>(async () => {
+  throw new Error('not implemented')
 })
+jest.unstable_mockModule('../src/parts/RendererProcess/RendererProcess.js', () => ({ invoke: invokeRenderer }))
 jest.unstable_mockModule('../src/parts/SharedProcess/SharedProcess.js', () => {
   return {
     invoke: jest.fn(() => {
@@ -25,54 +22,51 @@ jest.unstable_mockModule('../src/parts/SharedProcess/SharedProcess.js', () => {
   }
 })
 
-const RendererProcess = await import('../src/parts/RendererProcess/RendererProcess.ts')
 const SharedProcess = await import('../src/parts/SharedProcess/SharedProcess.ts')
 
+const { handleMouseEnter } = await import('../src/parts/HandleMouseEnter/HandleMouseEnter.ts')
+const { selectIndex } = await import('../src/parts/SelectIndex/SelectIndex.ts')
 const Menu = await import('../src/parts/Menu/Menu.ts')
 
 test.skip('show', async () => {
-  // @ts-ignore
-  RendererProcess.invoke.mockImplementation(() => {})
+  invokeRenderer.mockResolvedValue(undefined)
   await Menu.show(0, 0, 'file')
-  expect(RendererProcess.invoke).toHaveBeenCalledTimes(1)
-  expect(RendererProcess.invoke).toHaveBeenCalledWith('Menu.show', 0, 0, 250, 200, 0, expect.any(Array))
+  expect(invokeRenderer).toHaveBeenCalledTimes(1)
+  expect(invokeRenderer).toHaveBeenCalledWith('Menu.show', 0, 0, 250, 200, 0, expect.any(Array))
 })
 
 test.skip('hide', async () => {
-  // @ts-ignore
-  RendererProcess.invoke.mockImplementation(() => {})
+  invokeRenderer.mockResolvedValue(undefined)
   await Menu.hide()
-  expect(RendererProcess.invoke).toHaveBeenCalledTimes(1)
-  // @ts-ignore
-  expect(RendererProcess.invoke).toHaveBeenCalledWith(909_090, 3, 7901)
+  expect(invokeRenderer).toHaveBeenCalledTimes(1)
+  expect(invokeRenderer).toHaveBeenCalledWith(909_090, 3, 7901)
 })
 
 test.skip('focusFirst', async () => {
-  // @ts-ignore
-  RendererProcess.invoke.mockImplementation(() => {})
+  invokeRenderer.mockResolvedValue(undefined)
   InternalMenuState.set([
     {
       focusedIndex: 2,
       items: [
         {
-          children: [],
           flags: /* None */ 0,
           id: 'newFile',
-          name: 'new File',
+          label: 'new File',
         },
         {
-          children: [],
           flags: /* None */ 0,
           id: 'newFolder',
-          name: 'new Folder',
+          label: 'new Folder',
         },
         {
-          children: [],
           flags: /* None */ 0,
           id: 'newWindow',
-          name: 'new Window',
+          label: 'new Window',
         },
       ],
+      level: 0,
+      x: 0,
+      y: 0,
     },
   ])
   await focusFirst()
@@ -85,6 +79,9 @@ test.skip('focusFirst - no items', async () => {
     {
       focusedIndex: -1,
       items: [],
+      level: 0,
+      x: 0,
+      y: 0,
     },
   ])
   await focusFirst()
@@ -93,37 +90,39 @@ test.skip('focusFirst - no items', async () => {
 })
 
 test.skip('focusFirst - with disabled items and separators', async () => {
-  // @ts-ignore
-  RendererProcess.invoke.mockImplementation(() => {})
+  invokeRenderer.mockResolvedValue(undefined)
   InternalMenuState.set([
     {
       focusedIndex: 2,
       items: [
         {
-          command: /* None */ 0,
+          command: '0',
           flags: /* Disabled */ 5,
           id: 'newFile',
-          name: 'new File',
+          label: 'new File',
         },
         {
-          command: /* None */ 0,
+          command: '0',
           flags: /* Disabled */ 5,
           id: 'newFolder',
-          name: 'new Folder',
+          label: 'new Folder',
         },
         {
-          command: /* None */ 0,
+          command: '0',
           flags: MenuItemFlags.Separator,
           id: 'separator',
           label: 'Separator',
         },
         {
-          command: /* None */ 0,
+          command: '0',
           flags: /* None */ 0,
           id: 'newWindow',
-          name: 'new Window',
+          label: 'new Window',
         },
       ],
+      level: 0,
+      x: 0,
+      y: 0,
     },
   ])
   await focusFirst()
@@ -132,31 +131,30 @@ test.skip('focusFirst - with disabled items and separators', async () => {
 })
 
 test.skip('focusLast', async () => {
-  // @ts-ignore
-  RendererProcess.invoke.mockImplementation(() => {})
+  invokeRenderer.mockResolvedValue(undefined)
   InternalMenuState.set([
     {
       focusedIndex: 0,
       items: [
         {
-          children: [],
           flags: /* None */ 0,
           id: 'newFile',
-          name: 'new File',
+          label: 'new File',
         },
         {
-          children: [],
           flags: /* None */ 0,
           id: 'newFolder',
-          name: 'new Folder',
+          label: 'new Folder',
         },
         {
-          children: [],
           flags: /* None */ 0,
           id: 'newWindow',
-          name: 'new Window',
+          label: 'new Window',
         },
       ],
+      level: 0,
+      x: 0,
+      y: 0,
     },
   ])
   await focusLast()
@@ -169,6 +167,9 @@ test.skip('focusLast - no items', async () => {
     {
       focusedIndex: -1,
       items: [],
+      level: 0,
+      x: 0,
+      y: 0,
     },
   ])
   await focusFirst()
@@ -177,37 +178,39 @@ test.skip('focusLast - no items', async () => {
 })
 
 test.skip('focusLast - with disabled items and separators', async () => {
-  // @ts-ignore
-  RendererProcess.invoke.mockImplementation(() => {})
+  invokeRenderer.mockResolvedValue(undefined)
   InternalMenuState.set([
     {
       focusedIndex: 2,
       items: [
         {
-          command: /* None */ 0,
+          command: '0',
           flags: /* None */ 0,
           id: 'newWindow',
-          name: 'new Window',
+          label: 'new Window',
         },
         {
-          command: /* None */ 0,
+          command: '0',
           flags: /* Disabled */ 5,
           id: 'newFile',
-          name: 'new File',
+          label: 'new File',
         },
         {
-          command: /* None */ 0,
+          command: '0',
           flags: /* Disabled */ 5,
           id: 'newFolder',
-          name: 'new Folder',
+          label: 'new Folder',
         },
         {
-          command: /* None */ 0,
+          command: '0',
           flags: MenuItemFlags.Separator,
           id: 'separator',
           label: 'Separator',
         },
       ],
+      level: 0,
+      x: 0,
+      y: 0,
     },
   ])
   await focusLast()
@@ -216,31 +219,30 @@ test.skip('focusLast - with disabled items and separators', async () => {
 })
 
 test.skip('focusPrevious', async () => {
-  // @ts-ignore
-  RendererProcess.invoke.mockImplementation(() => {})
+  invokeRenderer.mockResolvedValue(undefined)
   InternalMenuState.set([
     {
       focusedIndex: 1,
       items: [
         {
-          children: [],
           flags: /* None */ 0,
           id: 'newFile',
-          name: 'new File',
+          label: 'new File',
         },
         {
-          children: [],
           flags: /* None */ 0,
           id: 'newFolder',
-          name: 'new Folder',
+          label: 'new Folder',
         },
         {
-          children: [],
           flags: /* None */ 0,
           id: 'newWindow',
-          name: 'new Window',
+          label: 'new Window',
         },
       ],
+      level: 0,
+      x: 0,
+      y: 0,
     },
   ])
   await focusPrevious()
@@ -249,31 +251,30 @@ test.skip('focusPrevious', async () => {
 })
 
 test.skip('focusPrevious - at start', async () => {
-  // @ts-ignore
-  RendererProcess.invoke.mockImplementation(() => {})
+  invokeRenderer.mockResolvedValue(undefined)
   InternalMenuState.set([
     {
       focusedIndex: 0,
       items: [
         {
-          children: [],
           flags: /* None */ 0,
           id: 'newFile',
-          name: 'new File',
+          label: 'new File',
         },
         {
-          children: [],
           flags: /* None */ 0,
           id: 'newFolder',
-          name: 'new Folder',
+          label: 'new Folder',
         },
         {
-          children: [],
           flags: /* None */ 0,
           id: 'newWindow',
-          name: 'new Window',
+          label: 'new Window',
         },
       ],
+      level: 0,
+      x: 0,
+      y: 0,
     },
   ])
   await focusPrevious()
@@ -281,31 +282,30 @@ test.skip('focusPrevious - at start', async () => {
 })
 
 test.skip('focusPrevious - when no focus', async () => {
-  // @ts-ignore
-  RendererProcess.invoke.mockImplementation(() => {})
+  invokeRenderer.mockResolvedValue(undefined)
   InternalMenuState.set([
     {
       focusedIndex: -1,
       items: [
         {
-          children: [],
           flags: /* None */ 0,
           id: 'newFile',
-          name: 'new File',
+          label: 'new File',
         },
         {
-          children: [],
           flags: /* None */ 0,
           id: 'newFolder',
-          name: 'new Folder',
+          label: 'new Folder',
         },
         {
-          children: [],
           flags: /* None */ 0,
           id: 'newWindow',
-          name: 'new Window',
+          label: 'new Window',
         },
       ],
+      level: 0,
+      x: 0,
+      y: 0,
     },
   ])
   await focusPrevious()
@@ -313,31 +313,30 @@ test.skip('focusPrevious - when no focus', async () => {
 })
 
 test.skip('focusPrevious - with separator', async () => {
-  // @ts-ignore
-  RendererProcess.invoke.mockImplementation(() => {})
+  invokeRenderer.mockResolvedValue(undefined)
   InternalMenuState.set([
     {
       focusedIndex: 2,
       items: [
         {
-          children: [],
           flags: /* None */ 0,
           id: 'newFile',
-          name: 'new File',
+          label: 'new File',
         },
         {
-          children: [],
           flags: MenuItemFlags.Separator,
           id: 'separator',
-          name: 'Separator',
+          label: 'Separator',
         },
         {
-          children: [],
           flags: /* None */ 0,
           id: 'newWindow',
-          name: 'new Window',
+          label: 'new Window',
         },
       ],
+      level: 0,
+      x: 0,
+      y: 0,
     },
   ])
   await focusPrevious()
@@ -345,37 +344,39 @@ test.skip('focusPrevious - with separator', async () => {
 })
 
 test.skip('focusPrevious - with disabled items and separators', async () => {
-  // @ts-ignore
-  RendererProcess.invoke.mockImplementation(() => {})
+  invokeRenderer.mockResolvedValue(undefined)
   InternalMenuState.set([
     {
       focusedIndex: 2,
       items: [
         {
-          command: /* None */ 0,
+          command: '0',
           flags: /* Disabled */ 5,
           id: 'newFile',
-          name: 'new File',
+          label: 'new File',
         },
         {
-          command: /* None */ 0,
+          command: '0',
           flags: /* Disabled */ 5,
           id: 'newFolder',
-          name: 'new Folder',
+          label: 'new Folder',
         },
         {
-          command: /* None */ 0,
+          command: '0',
           flags: MenuItemFlags.Separator,
           id: 'separator',
           label: 'Separator',
         },
         {
-          command: /* None */ 0,
+          command: '0',
           flags: /* None */ 0,
           id: 'newWindow',
-          name: 'new Window',
+          label: 'new Window',
         },
       ],
+      level: 0,
+      x: 0,
+      y: 0,
     },
   ])
   await focusPrevious()
@@ -388,6 +389,9 @@ test.skip('focusPrevious - no items', async () => {
     {
       focusedIndex: -1,
       items: [],
+      level: 0,
+      x: 0,
+      y: 0,
     },
   ])
   await focusPrevious()
@@ -396,31 +400,33 @@ test.skip('focusPrevious - no items', async () => {
 })
 
 test.skip('focusPrevious - no focusable items', async () => {
-  // @ts-ignore
-  RendererProcess.invoke.mockImplementation(() => {})
+  invokeRenderer.mockResolvedValue(undefined)
   InternalMenuState.set([
     {
       focusedIndex: -1,
       items: [
         {
-          command: /* None */ 0,
+          command: '0',
           flags: /* Disabled */ 5,
           id: 'newFile',
-          name: 'new File',
+          label: 'new File',
         },
         {
-          command: /* None */ 0,
+          command: '0',
           flags: /* Disabled */ 5,
           id: 'newFolder',
-          name: 'new Folder',
+          label: 'new Folder',
         },
         {
-          command: /* None */ 0,
+          command: '0',
           flags: MenuItemFlags.Separator,
           id: 'separator',
           label: 'Separator',
         },
       ],
+      level: 0,
+      x: 0,
+      y: 0,
     },
   ])
   await focusPrevious()
@@ -429,8 +435,7 @@ test.skip('focusPrevious - no focusable items', async () => {
 })
 
 test.skip('focusNext', async () => {
-  // @ts-ignore
-  RendererProcess.invoke.mockImplementation(() => {})
+  invokeRenderer.mockResolvedValue(undefined)
   InternalMenuState.set([
     {
       focusedIndex: 0,
@@ -438,19 +443,22 @@ test.skip('focusNext', async () => {
         {
           flags: /* None */ 0,
           id: 'newFile',
-          name: 'new File',
+          label: 'new File',
         },
         {
           flags: /* None */ 0,
           id: 'newFolder',
-          name: 'new Folder',
+          label: 'new Folder',
         },
         {
           flags: /* None */ 0,
           id: 'newWindow',
-          name: 'new Window',
+          label: 'new Window',
         },
       ],
+      level: 0,
+      x: 0,
+      y: 0,
     },
   ])
   await focusNext()
@@ -465,6 +473,9 @@ test.skip('focusNext - no items', async () => {
     {
       focusedIndex: -1,
       items: [],
+      level: 0,
+      x: 0,
+      y: 0,
     },
   ])
   await focusNext()
@@ -473,31 +484,33 @@ test.skip('focusNext - no items', async () => {
 })
 
 test.skip('focusNext - no focusable items', async () => {
-  // @ts-ignore
-  RendererProcess.invoke.mockImplementation(() => {})
+  invokeRenderer.mockResolvedValue(undefined)
   InternalMenuState.set([
     {
       focusedIndex: -1,
       items: [
         {
-          command: /* None */ 0,
+          command: '0',
           flags: /* Disabled */ 5,
           id: 'newFile',
-          name: 'new File',
+          label: 'new File',
         },
         {
-          command: /* None */ 0,
+          command: '0',
           flags: /* Disabled */ 5,
           id: 'newFolder',
-          name: 'new Folder',
+          label: 'new Folder',
         },
         {
-          command: /* None */ 0,
+          command: '0',
           flags: MenuItemFlags.Separator,
           id: 'separator',
           label: 'Separator',
         },
       ],
+      level: 0,
+      x: 0,
+      y: 0,
     },
   ])
   await focusNext()
@@ -506,37 +519,39 @@ test.skip('focusNext - no focusable items', async () => {
 })
 
 test.skip('focusNext - with disabled items and separators', async () => {
-  // @ts-ignore
-  RendererProcess.invoke.mockImplementation(() => {})
+  invokeRenderer.mockResolvedValue(undefined)
   InternalMenuState.set([
     {
       focusedIndex: -1,
       items: [
         {
-          command: /* None */ 0,
+          command: '0',
           flags: /* Disabled */ 5,
           id: 'newFile',
-          name: 'new File',
+          label: 'new File',
         },
         {
-          command: /* None */ 0,
+          command: '0',
           flags: /* Disabled */ 5,
           id: 'newFolder',
-          name: 'new Folder',
+          label: 'new Folder',
         },
         {
-          command: /* None */ 0,
+          command: '0',
           flags: MenuItemFlags.Separator,
           id: 'separator',
           label: 'Separator',
         },
         {
-          command: /* None */ 0,
+          command: '0',
           flags: /* None */ 0,
           id: 'newWindow',
-          name: 'new Window',
+          label: 'new Window',
         },
       ],
+      level: 0,
+      x: 0,
+      y: 0,
     },
   ])
   await focusNext()
@@ -545,31 +560,30 @@ test.skip('focusNext - with disabled items and separators', async () => {
 })
 
 test.skip('focusNext - at end', async () => {
-  // @ts-ignore
-  RendererProcess.invoke.mockImplementation(() => {})
+  invokeRenderer.mockResolvedValue(undefined)
   InternalMenuState.set([
     {
       focusedIndex: 2,
       items: [
         {
-          children: [],
           flags: /* None */ 0,
           id: 'newFile',
-          name: 'new File',
+          label: 'new File',
         },
         {
-          children: [],
           flags: /* None */ 0,
           id: 'newFolder',
-          name: 'new Folder',
+          label: 'new Folder',
         },
         {
-          children: [],
           flags: /* None */ 0,
           id: 'newWindow',
-          name: 'new Window',
+          label: 'new Window',
         },
       ],
+      level: 0,
+      x: 0,
+      y: 0,
     },
   ])
   await focusNext()
@@ -577,31 +591,30 @@ test.skip('focusNext - at end', async () => {
 })
 
 test.skip('focusNext - when no focus', async () => {
-  // @ts-ignore
-  RendererProcess.invoke.mockImplementation(() => {})
+  invokeRenderer.mockResolvedValue(undefined)
   InternalMenuState.set([
     {
       focusedIndex: -1,
       items: [
         {
-          children: [],
           flags: /* None */ 0,
           id: 'newFile',
-          name: 'new File',
+          label: 'new File',
         },
         {
-          children: [],
           flags: /* None */ 0,
           id: 'newFolder',
-          name: 'new Folder',
+          label: 'new Folder',
         },
         {
-          children: [],
           flags: /* None */ 0,
           id: 'newWindow',
-          name: 'new Window',
+          label: 'new Window',
         },
       ],
+      level: 0,
+      x: 0,
+      y: 0,
     },
   ])
   await focusNext()
@@ -609,31 +622,30 @@ test.skip('focusNext - when no focus', async () => {
 })
 
 test.skip('focusNext - with separator', async () => {
-  // @ts-ignore
-  RendererProcess.invoke.mockImplementation(() => {})
+  invokeRenderer.mockResolvedValue(undefined)
   InternalMenuState.set([
     {
       focusedIndex: 0,
       items: [
         {
-          children: [],
           flags: /* None */ 0,
           id: 'newFile',
-          name: 'new File',
+          label: 'new File',
         },
         {
-          children: [],
           flags: MenuItemFlags.Separator,
           id: 'separator',
-          name: 'Separator',
+          label: 'Separator',
         },
         {
-          children: [],
           flags: /* None */ 0,
           id: 'newWindow',
-          name: 'new Window',
+          label: 'new Window',
         },
       ],
+      level: 0,
+      x: 0,
+      y: 0,
     },
   ])
   await focusNext()
@@ -644,22 +656,25 @@ test.skip('resetFocusedIndex', async () => {
   // InternalMenuState.focs .focusedIndex = 2
   InternalMenuState.set([
     {
-      children: [],
-      flags: /* None */ 0,
-      id: 'newFile',
-      name: 'new File',
+      focusedIndex: 2,
+      items: [],
+      level: 0,
+      x: 0,
+      y: 0,
     },
     {
-      children: [],
-      flags: /* None */ 0,
-      id: 'newFolder',
-      name: 'new Folder',
+      focusedIndex: 2,
+      items: [],
+      level: 0,
+      x: 0,
+      y: 0,
     },
     {
-      children: [],
-      flags: /* None */ 0,
-      id: 'newWindow',
-      name: 'new Window',
+      focusedIndex: 2,
+      items: [],
+      level: 0,
+      x: 0,
+      y: 0,
     },
   ])
   // await resetFocusedIndex()
@@ -667,8 +682,7 @@ test.skip('resetFocusedIndex', async () => {
 })
 
 test.skip('focusIndexMouse - focusing submenu index should show submenu', async () => {
-  // @ts-ignore
-  RendererProcess.invoke.mockImplementation(() => {})
+  invokeRenderer.mockResolvedValue(undefined)
   InternalMenuState.set([
     {
       focusedIndex: 0,
@@ -676,17 +690,17 @@ test.skip('focusIndexMouse - focusing submenu index should show submenu', async 
         {
           flags: /* None */ 0,
           id: 'newFile',
-          name: 'new File',
+          label: 'new File',
         },
         {
           flags: MenuItemFlags.Separator,
           id: 'separator',
-          name: 'Separator',
+          label: 'Separator',
         },
         {
           flags: /* SubMenu */ 4,
           id: 'openRecent',
-          name: 'Open Recent',
+          label: 'Open Recent',
         },
       ],
       level: 0,
@@ -694,9 +708,8 @@ test.skip('focusIndexMouse - focusing submenu index should show submenu', async 
       y: 0,
     },
   ])
-  // @ts-ignore
-  SharedProcess.invoke.mockImplementation((message) => {
-    switch (message.method) {
+  jest.mocked(SharedProcess.invoke).mockImplementation(async (method) => {
+    switch (method) {
       case 'FileSystem.readFile':
         return '["/test/folder-1"]'
       case 'Platform.getRecentlyOpenedPath':
@@ -705,14 +718,11 @@ test.skip('focusIndexMouse - focusing submenu index should show submenu', async 
         throw new Error('unexpected message')
     }
   })
-  // @ts-ignore
-  RendererProcess.invoke.mockImplementation(() => {})
-  // @ts-ignore
-  await handleMouseEnter(0, 2)
+  invokeRenderer.mockResolvedValue(undefined)
+  await handleMouseEnter(0, 2, 0, 0, 1)
   expect(InternalMenuState.getAll()).toHaveLength(2)
-  expect(RendererProcess.invoke).toHaveBeenCalledTimes(2)
-  // @ts-ignore
-  expect(RendererProcess.invoke).toHaveBeenNthCalledWith(2, [
+  expect(invokeRenderer).toHaveBeenCalledTimes(2)
+  expect(invokeRenderer).toHaveBeenNthCalledWith(2, [
     'Menu.show',
     150,
     50,
@@ -763,17 +773,17 @@ test.skip('focusIndexMouse - focusing submenu index should do nothing when alrea
         {
           flags: /* None */ 0,
           id: 'newFile',
-          name: 'new File',
+          label: 'new File',
         },
         {
           flags: MenuItemFlags.Separator,
           id: 'separator',
-          name: 'Separator',
+          label: 'Separator',
         },
         {
           flags: /* SubMenu */ 4,
           id: 'openRecent',
-          name: 'Open Recent',
+          label: 'Open Recent',
         },
       ],
       level: 0,
@@ -784,30 +794,30 @@ test.skip('focusIndexMouse - focusing submenu index should do nothing when alrea
       focusedIndex: 0,
       items: [
         {
-          command: -1,
+          command: '-1',
           flags: 0,
           label: '/test/folder-1',
         },
         {
-          command: 5432,
+          command: '5432',
           flags: 1,
           id: 'separator',
           label: 'Separator',
         },
         {
-          command: -1,
+          command: '-1',
           flags: 0,
           id: 'more',
           label: 'More...',
         },
         {
-          command: 5432,
+          command: '5432',
           flags: 1,
           id: 'separator',
           label: 'Separator',
         },
         {
-          command: 5432,
+          command: '5432',
           flags: 0,
           id: 'clearRecentlyOpened',
           label: 'Clear Recently Opened',
@@ -818,35 +828,20 @@ test.skip('focusIndexMouse - focusing submenu index should do nothing when alrea
       y: 0,
     },
   ])
-  // @ts-ignore
-  SharedProcess.invoke.mockImplementation((message) => {
-    switch (message.method) {
+  jest.mocked(SharedProcess.invoke).mockImplementation(async (method) => {
+    switch (method) {
       case 'FileSystem.readFile':
-        // @ts-ignore
-        SharedProcess.state.receive({
-          id: message.id,
-          jsonrpc: '2.0',
-          result: '["/test/folder-1"]',
-        })
-        break
+        return '["/test/folder-1"]'
       case 'Platform.getRecentlyOpenedPath':
-        // @ts-ignore
-        SharedProcess.state.receive({
-          id: message.id,
-          jsonrpc: '2.0',
-          result: '/test/recently-opened.json',
-        })
-        break
+        return '/test/recently-opened.json'
       default:
         throw new Error('unexpected message')
     }
   })
-  // @ts-ignore
-  RendererProcess.invoke.mockImplementation(() => {})
-  // @ts-ignore
-  await Menu.handleMouseEnter(0, 2)
+  invokeRenderer.mockResolvedValue(undefined)
+  await handleMouseEnter(0, 2, 0, 0, 1)
   expect(InternalMenuState.getAll()).toHaveLength(2)
-  expect(RendererProcess.invoke).not.toHaveBeenCalled()
+  expect(invokeRenderer).not.toHaveBeenCalled()
 })
 
 test.skip('selectIndex - should do nothing when already focused', async () => {
@@ -857,17 +852,17 @@ test.skip('selectIndex - should do nothing when already focused', async () => {
         {
           flags: /* None */ 0,
           id: 'newFile',
-          name: 'new File',
+          label: 'new File',
         },
         {
           flags: MenuItemFlags.Separator,
           id: 'separator',
-          name: 'Separator',
+          label: 'Separator',
         },
         {
           flags: /* SubMenu */ 4,
           id: 'openRecent',
-          name: 'Open Recent',
+          label: 'Open Recent',
         },
       ],
       level: 0,
@@ -878,30 +873,30 @@ test.skip('selectIndex - should do nothing when already focused', async () => {
       focusedIndex: 0,
       items: [
         {
-          command: -1,
+          command: '-1',
           flags: 0,
           label: '/test/folder-1',
         },
         {
-          command: 5432,
+          command: '5432',
           flags: 1,
           id: 'separator',
           label: 'Separator',
         },
         {
-          command: -1,
+          command: '-1',
           flags: 0,
           id: 'more',
           label: 'More...',
         },
         {
-          command: 5432,
+          command: '5432',
           flags: 1,
           id: 'separator',
           label: 'Separator',
         },
         {
-          command: 5432,
+          command: '5432',
           flags: 0,
           id: 'clearRecentlyOpened',
           label: 'Clear Recently Opened',
@@ -912,9 +907,8 @@ test.skip('selectIndex - should do nothing when already focused', async () => {
       y: 0,
     },
   ])
-  // @ts-ignore
-  SharedProcess.invoke.mockImplementation((message) => {
-    switch (message.method) {
+  jest.mocked(SharedProcess.invoke).mockImplementation(async (method) => {
+    switch (method) {
       case 'FileSystem.readFile':
         return '["/test/folder-1"]'
       case 'Platform.getRecentlyOpenedPath':
@@ -923,12 +917,10 @@ test.skip('selectIndex - should do nothing when already focused', async () => {
         throw new Error('unexpected message')
     }
   })
-  // @ts-ignore
-  RendererProcess.invoke.mockImplementation(() => {})
-  // @ts-ignore
+  invokeRenderer.mockResolvedValue(undefined)
   await selectIndex(0, 2)
   expect(InternalMenuState.getAll()).toHaveLength(2)
-  expect(RendererProcess.invoke).not.toHaveBeenCalled()
+  expect(invokeRenderer).not.toHaveBeenCalled()
 })
 
 test.skip('focusIndexMouse - focusing other index should hide submenu', async () => {
@@ -939,19 +931,22 @@ test.skip('focusIndexMouse - focusing other index should hide submenu', async ()
         {
           flags: /* None */ 0,
           id: 'newFile',
-          name: 'new File',
+          label: 'new File',
         },
         {
           flags: MenuItemFlags.Separator,
           id: 'separator',
-          name: 'Separator',
+          label: 'Separator',
         },
         {
           flags: /* SubMenu */ 4,
           id: 'openRecent',
-          name: 'Open Recent',
+          label: 'Open Recent',
         },
       ],
+      level: 0,
+      x: 0,
+      y: 0,
     },
     {
       focusedIndex: 0,
@@ -959,17 +954,17 @@ test.skip('focusIndexMouse - focusing other index should hide submenu', async ()
         {
           flags: /* None */ 0,
           id: 'more',
-          name: 'More...',
+          label: 'More...',
         },
       ],
+      level: 0,
+      x: 0,
+      y: 0,
     },
   ])
-  // @ts-ignore
-  RendererProcess.invoke.mockImplementation(() => {})
-  // @ts-ignore
-  await Menu.handleMouseEnter(0, 1)
+  invokeRenderer.mockResolvedValue(undefined)
+  await handleMouseEnter(0, 1, 0, 0, 1)
   expect(InternalMenuState.getAll()).toHaveLength(1)
-  expect(RendererProcess.invoke).toHaveBeenCalledTimes(1)
-  // @ts-ignore
-  expect(RendererProcess.invoke).toHaveBeenCalledWith(7904, 1)
+  expect(invokeRenderer).toHaveBeenCalledTimes(1)
+  expect(invokeRenderer).toHaveBeenCalledWith(7904, 1)
 })

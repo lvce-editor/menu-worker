@@ -1,3 +1,5 @@
+import type { MenuViewport } from '../GetMenuBounds/GetMenuBounds.ts'
+import type { MenuEntry } from '../MenuEntry/MenuEntry.ts'
 // TODO lazyload menuEntries and use Command.execute (maybe)
 import { getMenuBounds } from '../GetMenuBounds/GetMenuBounds.ts'
 import * as GetMenuEntriesWithKeyBindings from '../GetMenuEntriesWithKeyBindings/GetMenuEntriesWithKeyBindings.ts'
@@ -22,15 +24,18 @@ export * from '../GetMenuHeight/GetMenuHeight.ts'
 
 // TODO more tests
 
-export const show = async (x: number, y: number, id: any, mouseBlocking = false, ...args: readonly any[]): Promise<void> => {
+export const show = async (x: number, y: number, id: MenuEntry['id'], mouseBlocking = false, ...args: readonly unknown[]): Promise<void> => {
   const items = await GetMenuEntriesWithKeyBindings.getMenuEntriesWithKeyBindings(id, ...args)
-  const bounds = await getMenuBounds(x, y, items)
+  const viewport = await RendererProcess.invoke<MenuViewport>('Menu.getViewport')
+  const bounds = await getMenuBounds({ items, viewport, x, y })
   const menu = addMenuInternal({
     args,
     focusedIndex: -1,
     id,
     items,
     level: getCount(),
+    viewport,
+    width: bounds.width,
     x: bounds.x,
     y: bounds.y,
   })
@@ -52,15 +57,16 @@ export const show = async (x: number, y: number, id: any, mouseBlocking = false,
 
 const show2Internal = async (
   uid: number,
-  menuId: any,
+  menuId: MenuEntry['id'],
   x: number,
   y: number,
   mouseBlocking: boolean,
   openBelow: boolean,
-  ...args: readonly any[]
-): Promise<any> => {
+  ...args: readonly unknown[]
+): Promise<void> => {
   const items = await GetMenuEntriesWithKeyBindings.getMenuEntriesWithKeyBindings2(uid, menuId, ...args)
-  const bounds = await getMenuBounds(x, y, items, openBelow)
+  const viewport = await RendererProcess.invoke<MenuViewport>('Menu.getViewport', uid)
+  const bounds = await getMenuBounds({ items, openBelow, viewport, x: x + viewport.x, y: y + viewport.y })
   const menu = addMenuInternal({
     args,
     focusedIndex: -1,
@@ -68,6 +74,8 @@ const show2Internal = async (
     items,
     level: getCount(),
     uid,
+    viewport,
+    width: bounds.width,
     x: bounds.x,
     y: bounds.y,
   })
@@ -87,11 +95,25 @@ const show2Internal = async (
   )
 }
 
-export const show2 = async (uid: number, menuId: any, x: number, y: number, mouseBlocking = false, ...args: readonly any[]): Promise<any> => {
+export const show2 = async (
+  uid: number,
+  menuId: MenuEntry['id'],
+  x: number,
+  y: number,
+  mouseBlocking = false,
+  ...args: readonly unknown[]
+): Promise<void> => {
   return show2Internal(uid, menuId, x, y, mouseBlocking, false, ...args)
 }
 
-export const show2Below = async (uid: number, menuId: any, x: number, y: number, mouseBlocking = false, ...args: readonly any[]): Promise<any> => {
+export const show2Below = async (
+  uid: number,
+  menuId: MenuEntry['id'],
+  x: number,
+  y: number,
+  mouseBlocking = false,
+  ...args: readonly unknown[]
+): Promise<void> => {
   return show2Internal(uid, menuId, x, y, mouseBlocking, true, ...args)
 }
 
