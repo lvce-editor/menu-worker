@@ -26,7 +26,7 @@ const getOpenSubMenuToLeft = (parentMenu: Readonly<OpenMenu>): boolean => {
 export const showSubMenuAtEnter = async (level: number, index: number, enterX: number, enterY: number): Promise<void> => {
   const parentMenu = get(level)
   const item = parentMenu.items[index]
-  const existingSubMenu = getAll()[level + 1]
+  const existingSubMenu = getAll().at(level + 1)
   if (existingSubMenu?.parentIndex === index && existingSubMenu.id === item.id) {
     return
   }

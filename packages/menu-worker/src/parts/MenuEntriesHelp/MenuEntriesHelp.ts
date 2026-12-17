@@ -26,6 +26,7 @@ export const getMenuEntries = async (platform: number): Promise<readonly MenuEnt
       },
     )
   }
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- feature flag: auto update is not supported yet, the entry is kept for when it is
   if (autoUpdateSupported) {
     entries.push(MenuEntrySeparator.menuEntrySeparator, {
       command: 'AutoUpdater.checkForUpdates',
