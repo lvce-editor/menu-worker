@@ -7,13 +7,9 @@ const send = (port: MessagePort): Promise<void> => {
 }
 
 export const createTextMeasurementWorkerRpc = async (): Promise<Rpc> => {
-  try {
-    const rpc = await LazyTransferMessagePortRpcParent.create({
-      commandMap: {},
-      send,
-    })
-    return rpc
-  } catch (error) {
-    throw new VError(error, `Failed to create text measurement worker rpc`)
-  }
+  const rpc = await LazyTransferMessagePortRpcParent.create({
+    commandMap: {},
+    send,
+  })
+  return rpc
 }
