@@ -26,7 +26,7 @@ test('getMenuEntries returns newTerminal entry with correct properties', () => {
   expect(newTerminalEntry.label).toBe(TerminalStrings.newTerminal())
   expect(newTerminalEntry.flags).toBe(MenuItemFlags.None)
   expect(newTerminalEntry.command).toBe('Layout.togglePanel')
-  expect(newTerminalEntry.args).toEqual(['Terminal'])
+  expect(newTerminalEntry.args).toStrictEqual(['Terminal'])
 })
 
 test('getMenuEntries has correct structure for all entries', () => {

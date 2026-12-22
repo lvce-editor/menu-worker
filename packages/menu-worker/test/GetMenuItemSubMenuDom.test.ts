@@ -16,7 +16,7 @@ test('getMenuItemSubMenuDom - basic case', () => {
   }
   const result = GetMenuItemSubMenuDom.getMenuItemSubMenuDom(menuItem)
   expect(result).toHaveLength(3)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     ariaExpanded: false,
     ariaHasPopup: true,
     ariaOwns: undefined,
@@ -26,12 +26,12 @@ test('getMenuItemSubMenuDom - basic case', () => {
     tabIndex: -1,
     type: VirtualDomElements.Div,
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     childCount: 0,
     text: 'File',
     type: VirtualDomElements.Text,
   })
-  expect(result[2]).toEqual({
+  expect(result[2]).toStrictEqual({
     childCount: 0,
     className: ClassNames.MenuItemSubMenuArrowRight,
     type: VirtualDomElements.Div,
@@ -49,7 +49,7 @@ test('getMenuItemSubMenuDom - focused case', () => {
   }
   const result = GetMenuItemSubMenuDom.getMenuItemSubMenuDom(menuItem)
   expect(result).toHaveLength(3)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     ariaExpanded: false,
     ariaHasPopup: true,
     ariaOwns: undefined,
@@ -59,12 +59,12 @@ test('getMenuItemSubMenuDom - focused case', () => {
     tabIndex: -1,
     type: VirtualDomElements.Div,
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     childCount: 0,
     text: 'Edit',
     type: VirtualDomElements.Text,
   })
-  expect(result[2]).toEqual({
+  expect(result[2]).toStrictEqual({
     childCount: 0,
     className: ClassNames.MenuItemSubMenuArrowRight,
     type: VirtualDomElements.Div,
@@ -82,7 +82,7 @@ test('getMenuItemSubMenuDom - expanded case', () => {
   }
   const result = GetMenuItemSubMenuDom.getMenuItemSubMenuDom(menuItem)
   expect(result).toHaveLength(3)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     ariaExpanded: true,
     ariaHasPopup: true,
     ariaOwns: 'Menu-2',
@@ -92,12 +92,12 @@ test('getMenuItemSubMenuDom - expanded case', () => {
     tabIndex: -1,
     type: VirtualDomElements.Div,
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     childCount: 0,
     text: 'View',
     type: VirtualDomElements.Text,
   })
-  expect(result[2]).toEqual({
+  expect(result[2]).toStrictEqual({
     childCount: 0,
     className: ClassNames.MenuItemSubMenuArrowRight,
     type: VirtualDomElements.Div,
@@ -115,7 +115,7 @@ test('getMenuItemSubMenuDom - focused and expanded case', () => {
   }
   const result = GetMenuItemSubMenuDom.getMenuItemSubMenuDom(menuItem)
   expect(result).toHaveLength(3)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     ariaExpanded: true,
     ariaHasPopup: true,
     ariaOwns: 'Menu-3',
@@ -125,12 +125,12 @@ test('getMenuItemSubMenuDom - focused and expanded case', () => {
     tabIndex: -1,
     type: VirtualDomElements.Div,
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     childCount: 0,
     text: 'Help',
     type: VirtualDomElements.Text,
   })
-  expect(result[2]).toEqual({
+  expect(result[2]).toStrictEqual({
     childCount: 0,
     className: ClassNames.MenuItemSubMenuArrowRight,
     type: VirtualDomElements.Div,

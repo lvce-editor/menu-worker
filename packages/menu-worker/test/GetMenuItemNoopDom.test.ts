@@ -13,7 +13,7 @@ test('getMenuItemsNoopDom returns div with unsupported text', () => {
     level: 0,
   }
   const result = GetMenuItemNoopDom.getMenuItemsNoopDom(menuItem)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       type: VirtualDomElements.Div,
@@ -46,7 +46,7 @@ test('getMenuItemsNoopDom returns div with unsupported text regardless of menuIt
   }
   const result1 = GetMenuItemNoopDom.getMenuItemsNoopDom(menuItem1)
   const result2 = GetMenuItemNoopDom.getMenuItemsNoopDom(menuItem2)
-  expect(result1).toEqual([
+  expect(result1).toStrictEqual([
     {
       childCount: 1,
       type: VirtualDomElements.Div,
@@ -57,7 +57,7 @@ test('getMenuItemsNoopDom returns div with unsupported text regardless of menuIt
       type: VirtualDomElements.Text,
     },
   ])
-  expect(result2).toEqual([
+  expect(result2).toStrictEqual([
     {
       childCount: 1,
       type: VirtualDomElements.Div,
@@ -82,7 +82,7 @@ test('getMenuItemsNoopDom returns div with unsupported text for empty label', ()
     level: 0,
   }
   const result = GetMenuItemNoopDom.getMenuItemsNoopDom(menuItem)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       type: VirtualDomElements.Div,
@@ -106,7 +106,7 @@ test('getMenuItemsNoopDom always returns same structure', () => {
   }
   const result1 = GetMenuItemNoopDom.getMenuItemsNoopDom(menuItem)
   const result2 = GetMenuItemNoopDom.getMenuItemsNoopDom(menuItem)
-  expect(result1).toEqual([
+  expect(result1).toStrictEqual([
     {
       childCount: 1,
       type: VirtualDomElements.Div,
@@ -117,7 +117,7 @@ test('getMenuItemsNoopDom always returns same structure', () => {
       type: VirtualDomElements.Text,
     },
   ])
-  expect(result2).toEqual([
+  expect(result2).toStrictEqual([
     {
       childCount: 1,
       type: VirtualDomElements.Div,

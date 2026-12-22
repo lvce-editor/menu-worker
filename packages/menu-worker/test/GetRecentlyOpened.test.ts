@@ -20,8 +20,8 @@ test('getRecentlyOpened - normalizes and de-duplicates uris', async () => {
   })
 
   const result = await GetRecentlyOpened.getRecentlyOpened()
-  expect(result).toEqual(['file:///home/user/project1', 'https://example.com/', 'remote-ssh://host/home/user/project4'])
-  expect(mockRpc.invocations).toEqual([['RecentlyOpened.getRecentlyOpened']])
+  expect(result).toStrictEqual(['file:///home/user/project1', 'https://example.com/', 'remote-ssh://host/home/user/project4'])
+  expect(mockRpc.invocations).toStrictEqual([['RecentlyOpened.getRecentlyOpened']])
 })
 
 test('getRecentlyOpened - empty result', async () => {
@@ -31,7 +31,7 @@ test('getRecentlyOpened - empty result', async () => {
     },
   })
 
-  await expect(GetRecentlyOpened.getRecentlyOpened()).resolves.toEqual([])
+  await expect(GetRecentlyOpened.getRecentlyOpened()).resolves.toStrictEqual([])
 })
 
 test('getRecentlyOpened - non-array result', async () => {
@@ -41,5 +41,5 @@ test('getRecentlyOpened - non-array result', async () => {
     },
   })
 
-  await expect(GetRecentlyOpened.getRecentlyOpened()).resolves.toEqual([])
+  await expect(GetRecentlyOpened.getRecentlyOpened()).resolves.toStrictEqual([])
 })

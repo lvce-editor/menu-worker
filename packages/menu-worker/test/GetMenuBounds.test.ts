@@ -12,7 +12,7 @@ const viewport = { height: 400, width: 500, x: 600, y: 80 }
 const items = [{ flags: 0, label: 'Sign Out' }]
 
 test('keeps a menu beside its target within the owning viewport', async () => {
-  expect(await GetMenuBounds.getMenuBounds({ items, viewport, x: 700, y: 120 })).toEqual({
+  expect(await GetMenuBounds.getMenuBounds({ items, viewport, x: 700, y: 120 })).toStrictEqual({
     height: 34,
     width: 150,
     x: 700,
@@ -21,7 +21,7 @@ test('keeps a menu beside its target within the owning viewport', async () => {
 })
 
 test('positions a menu to the left and above a target near the bottom right edge', async () => {
-  expect(await GetMenuBounds.getMenuBounds({ items, viewport, x: 1090, y: 470 })).toEqual({
+  expect(await GetMenuBounds.getMenuBounds({ items, viewport, x: 1090, y: 470 })).toStrictEqual({
     height: 34,
     width: 150,
     x: 935,

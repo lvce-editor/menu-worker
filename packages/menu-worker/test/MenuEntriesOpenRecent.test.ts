@@ -31,8 +31,8 @@ test('getMenuEntries - no recent items', async () => {
   })
 
   const result = await MenuEntriesOpenRecent.getMenuEntries()
-  expect(result).toEqual([moreEntry, MenuEntrySeparator.menuEntrySeparator, clearEntry])
-  expect(mockRpc.invocations).toEqual([['RecentlyOpened.getRecentlyOpened']])
+  expect(result).toStrictEqual([moreEntry, MenuEntrySeparator.menuEntrySeparator, clearEntry])
+  expect(mockRpc.invocations).toStrictEqual([['RecentlyOpened.getRecentlyOpened']])
 })
 
 test('getMenuEntries - abbreviates and decodes home directory labels while keeping original uris', async () => {
@@ -43,7 +43,7 @@ test('getMenuEntries - abbreviates and decodes home directory labels while keepi
   })
 
   const result = await MenuEntriesOpenRecent.getMenuEntries()
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       args: ['file:///home/user/workspace%20%E2%80%93%20%C3%BC'],
       command: 'Workspace.setUri',
@@ -71,7 +71,7 @@ test('getMenuEntries - de-duplicates recent items', async () => {
   })
 
   const result = await MenuEntriesOpenRecent.getMenuEntries()
-  expect(result.filter((entry) => entry.command === 'Workspace.setUri').map((entry) => entry.args)).toEqual([['file:///home/user/project']])
+  expect(result.filter((entry) => entry.command === 'Workspace.setUri').map((entry) => entry.args)).toStrictEqual([['file:///home/user/project']])
 })
 
 test('getMenuEntries - limits to 10 recent items by default', async () => {
@@ -85,7 +85,7 @@ test('getMenuEntries - limits to 10 recent items by default', async () => {
   expect(result).toHaveLength(14)
   expect(result[0].label).toBe('~/project1')
   expect(result[9].label).toBe('~/project10')
-  expect(result.slice(10).map((entry) => entry.id)).toEqual(['separator', 'more', 'separator', 'clearRecentlyOpened'])
+  expect(result.slice(10).map((entry) => entry.id)).toStrictEqual(['separator', 'more', 'separator', 'clearRecentlyOpened'])
 })
 
 test.each([
@@ -101,10 +101,10 @@ test.each([
 
   const result = await MenuEntriesOpenRecent.getOpenRecentMenuEntries(limit)
   const recentEntries = result.filter((entry) => entry.command === 'Workspace.setUri')
-  expect(recentEntries.map((entry) => entry.args?.[0])).toEqual(
+  expect(recentEntries.map((entry) => entry.args?.[0])).toStrictEqual(
     ['file:///home/user/first.txt', 'file:///home/user/second.txt', 'file:///home/user/third.txt'].slice(0, expectedCount),
   )
-  expect(result.slice(-3)).toEqual([moreEntry, MenuEntrySeparator.menuEntrySeparator, clearEntry])
+  expect(result.slice(-3)).toStrictEqual([moreEntry, MenuEntrySeparator.menuEntrySeparator, clearEntry])
 })
 
 test('SSH recent entries display a readable path and preserve the reopen uri', async () => {
@@ -116,7 +116,7 @@ test('SSH recent entries display a readable path and preserve the reopen uri', a
   })
 
   const entries = await MenuEntriesOpenRecent.getOpenRecentMenuEntries(10)
-  expect(entries[0]).toEqual({
+  expect(entries[0]).toStrictEqual({
     args: [uri],
     command: 'Workspace.setUri',
     flags: MenuItemFlags.None,
@@ -132,7 +132,7 @@ test('recent entries without an authority use Workspace.setPath', async () => {
   })
 
   const entries = await MenuEntriesOpenRecent.getOpenRecentMenuEntries(10)
-  expect(entries[0]).toEqual({
+  expect(entries[0]).toStrictEqual({
     args: ['untitled:workspace'],
     command: 'Workspace.setPath',
     flags: MenuItemFlags.None,
