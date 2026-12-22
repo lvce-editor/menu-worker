@@ -28,7 +28,7 @@ test('getMenuItemDisabledDom returns div with correct properties', () => {
     level: 0,
   }
   const result = GetMenuItemDisabledDom.getMenuItemDisabledDom(menuItem)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     ariaDisabled: true,
     childCount: 1,
     className: `${ClassNames.MenuItem} ${ClassNames.MenuItemDisabled}`,
@@ -49,7 +49,7 @@ test('getMenuItemDisabledDom returns text node with correct label', () => {
     level: 0,
   }
   const result = GetMenuItemDisabledDom.getMenuItemDisabledDom(menuItem)
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     childCount: 0,
     text: 'Test Item',
     type: VirtualDomElements.Text,
@@ -75,12 +75,12 @@ test('getMenuItemDisabledDom handles different labels', () => {
   }
   const result1 = GetMenuItemDisabledDom.getMenuItemDisabledDom(menuItem1)
   const result2 = GetMenuItemDisabledDom.getMenuItemDisabledDom(menuItem2)
-  expect(result1[1]).toEqual({
+  expect(result1[1]).toStrictEqual({
     childCount: 0,
     text: 'First Item',
     type: VirtualDomElements.Text,
   })
-  expect(result2[1]).toEqual({
+  expect(result2[1]).toStrictEqual({
     childCount: 0,
     text: 'Second Item',
     type: VirtualDomElements.Text,
@@ -106,5 +106,5 @@ test('getMenuItemDisabledDom div properties are consistent regardless of menuIte
   }
   const result1 = GetMenuItemDisabledDom.getMenuItemDisabledDom(menuItem1)
   const result2 = GetMenuItemDisabledDom.getMenuItemDisabledDom(menuItem2)
-  expect(result1[0]).toEqual(result2[0])
+  expect(result1[0]).toStrictEqual(result2[0])
 })

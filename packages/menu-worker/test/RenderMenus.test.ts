@@ -41,7 +41,7 @@ test('renderMenus returns Viewlet.send with no changes when menus are identical'
   const oldState = createMenuState([menu])
   const newState = createMenuState([menu])
   const result = RenderMenus.renderMenus(oldState, newState)
-  expect(result).toEqual(['Viewlet.send', 0, RenderMethod.SetMenus, [], 0])
+  expect(result).toStrictEqual(['Viewlet.send', 0, RenderMethod.SetMenus, [], 0])
 })
 
 test('renderMenus returns updateMenu change when menu is different', () => {
@@ -129,7 +129,7 @@ test('renderMenus handles empty menus array', () => {
   const oldState = createMenuState([])
   const newState = createMenuState([])
   const result = RenderMenus.renderMenus(oldState, newState)
-  expect(result).toEqual(['Viewlet.send', 0, RenderMethod.SetMenus, [], 0])
+  expect(result).toStrictEqual(['Viewlet.send', 0, RenderMethod.SetMenus, [], 0])
 })
 
 test('renderMenus uses newState uid in result', () => {

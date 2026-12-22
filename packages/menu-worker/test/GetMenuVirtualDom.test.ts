@@ -9,7 +9,7 @@ test('getMenuVirtualDom returns menu container for empty array', () => {
   const menuItems: readonly VisibleMenuItem[] = []
   const result = GetMenuVirtualDom.getMenuVirtualDom(menuItems)
   expect(result).toHaveLength(1)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 0,
     className: ClassNames.Menu,
     role: AriaRoles.Menu,
@@ -29,7 +29,7 @@ test('getMenuVirtualDom returns menu container with correct properties', () => {
   }
   const menuItems: readonly VisibleMenuItem[] = [menuItem]
   const result = GetMenuVirtualDom.getMenuVirtualDom(menuItems)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     className: ClassNames.Menu,
     role: AriaRoles.Menu,

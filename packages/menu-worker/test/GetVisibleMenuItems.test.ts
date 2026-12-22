@@ -3,7 +3,7 @@ import * as GetVisibleMenuItems from '../src/parts/GetVisibleMenuItems/GetVisibl
 
 test('getVisible returns empty array for empty items', () => {
   const result = GetVisibleMenuItems.getVisible([], -1, false, 0)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('getVisible converts items to visible menu items', () => {
@@ -13,7 +13,7 @@ test('getVisible converts items to visible menu items', () => {
   ]
   const result = GetVisibleMenuItems.getVisible(items, -1, false, 0)
   expect(result).toHaveLength(2)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     flags: 1,
     isExpanded: false,
     isFocused: false,
@@ -21,7 +21,7 @@ test('getVisible converts items to visible menu items', () => {
     label: 'Item 1',
     level: 0,
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     flags: 2,
     isExpanded: false,
     isFocused: false,
@@ -72,7 +72,7 @@ test('getVisible handles multiple items with different focus states', () => {
   ]
   const result = GetVisibleMenuItems.getVisible(items, 2, true, 1)
   expect(result).toHaveLength(4)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     flags: 1,
     isExpanded: false,
     isFocused: false,
@@ -80,7 +80,7 @@ test('getVisible handles multiple items with different focus states', () => {
     label: 'Item 1',
     level: 1,
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     flags: 2,
     isExpanded: false,
     isFocused: false,
@@ -88,7 +88,7 @@ test('getVisible handles multiple items with different focus states', () => {
     label: 'Item 2',
     level: 1,
   })
-  expect(result[2]).toEqual({
+  expect(result[2]).toStrictEqual({
     flags: 3,
     isExpanded: true,
     isFocused: true,
@@ -96,7 +96,7 @@ test('getVisible handles multiple items with different focus states', () => {
     label: 'Item 3',
     level: 1,
   })
-  expect(result[3]).toEqual({
+  expect(result[3]).toStrictEqual({
     flags: 4,
     isExpanded: false,
     isFocused: false,

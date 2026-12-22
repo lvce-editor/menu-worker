@@ -28,7 +28,7 @@ test('getMenuItemSeparatorDom returns separator with correct properties', () => 
     level: 0,
   }
   const result = GetMenuItemSeparatorDom.getMenuItemSeparatorDom(menuItem)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     className: ClassNames.MenuItemSeparator,
     role: AriaRoles.Separator,
@@ -46,7 +46,7 @@ test('getMenuItemSeparatorDom returns separatorLine with correct properties', ()
     level: 0,
   }
   const result = GetMenuItemSeparatorDom.getMenuItemSeparatorDom(menuItem)
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     childCount: 0,
     className: ClassNames.MenuItemSeparatorLine,
     type: VirtualDomElements.Div,
@@ -72,5 +72,5 @@ test('getMenuItemSeparatorDom returns same result regardless of menuItem propert
   }
   const result1 = GetMenuItemSeparatorDom.getMenuItemSeparatorDom(menuItem1)
   const result2 = GetMenuItemSeparatorDom.getMenuItemSeparatorDom(menuItem2)
-  expect(result1).toEqual(result2)
+  expect(result1).toStrictEqual(result2)
 })

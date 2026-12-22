@@ -8,6 +8,6 @@ test('id is Go', () => {
 
 test('getMenuEntries returns empty array', () => {
   const entries = MenuEntriesGo.getMenuEntries()
-  expect(entries).toEqual([])
+  expect(entries).toStrictEqual([])
   expect(entries.length).toBe(0)
 })

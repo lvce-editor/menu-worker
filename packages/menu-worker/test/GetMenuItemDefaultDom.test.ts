@@ -29,7 +29,7 @@ test('getMenuItemDefaultDom returns div with correct properties for unfocused it
     level: 0,
   }
   const result = GetMenuItemDefaultDom.getMenuItemDefaultDom(menuItem)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     className: ClassNames.MenuItem,
     role: AriaRoles.MenuItem,
@@ -48,7 +48,7 @@ test('getMenuItemDefaultDom returns div with focused class when isFocused is tru
     level: 0,
   }
   const result = GetMenuItemDefaultDom.getMenuItemDefaultDom(menuItem)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     className: `${ClassNames.MenuItem} ${ClassNames.MenuItemFocused}`,
     role: AriaRoles.MenuItem,
@@ -67,7 +67,7 @@ test('getMenuItemDefaultDom returns text node with correct label', () => {
     level: 0,
   }
   const result = GetMenuItemDefaultDom.getMenuItemDefaultDom(menuItem)
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     childCount: 0,
     text: 'Test Item',
     type: VirtualDomElements.Text,
@@ -86,7 +86,7 @@ test('getMenuItemDefaultDom includes key binding when key is provided', () => {
   const result = GetMenuItemDefaultDom.getMenuItemDefaultDom(menuItem)
   expect(result).toHaveLength(4)
   expect(result[0].childCount).toBe(2)
-  expect(result[2]).toEqual({
+  expect(result[2]).toStrictEqual({
     childCount: 1,
     className: ClassNames.MenuItemKeyBinding,
     type: VirtualDomElements.Span,
@@ -128,12 +128,12 @@ test('getMenuItemDefaultDom handles different labels', () => {
   }
   const result1 = GetMenuItemDefaultDom.getMenuItemDefaultDom(menuItem1)
   const result2 = GetMenuItemDefaultDom.getMenuItemDefaultDom(menuItem2)
-  expect(result1[1]).toEqual({
+  expect(result1[1]).toStrictEqual({
     childCount: 0,
     text: 'First Item',
     type: VirtualDomElements.Text,
   })
-  expect(result2[1]).toEqual({
+  expect(result2[1]).toStrictEqual({
     childCount: 0,
     text: 'Second Item',
     type: VirtualDomElements.Text,

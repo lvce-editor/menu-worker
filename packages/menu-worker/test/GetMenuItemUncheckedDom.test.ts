@@ -28,7 +28,7 @@ test('getMenuItemUncheckedDom returns checkbox with correct properties', () => {
     level: 0,
   }
   const result = GetMenuItemUncheckedDom.getMenuItemUncheckedDom(menuItem)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     ariaChecked: false,
     childCount: 1,
     className: ClassNames.MenuItem,
@@ -48,7 +48,7 @@ test('getMenuItemUncheckedDom returns text node with correct label', () => {
     level: 0,
   }
   const result = GetMenuItemUncheckedDom.getMenuItemUncheckedDom(menuItem)
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     childCount: 0,
     text: 'Test Item',
     type: VirtualDomElements.Text,
@@ -74,12 +74,12 @@ test('getMenuItemUncheckedDom handles different labels', () => {
   }
   const result1 = GetMenuItemUncheckedDom.getMenuItemUncheckedDom(menuItem1)
   const result2 = GetMenuItemUncheckedDom.getMenuItemUncheckedDom(menuItem2)
-  expect(result1[1]).toEqual({
+  expect(result1[1]).toStrictEqual({
     childCount: 0,
     text: 'First Item',
     type: VirtualDomElements.Text,
   })
-  expect(result2[1]).toEqual({
+  expect(result2[1]).toStrictEqual({
     childCount: 0,
     text: 'Second Item',
     type: VirtualDomElements.Text,
@@ -105,5 +105,5 @@ test('getMenuItemUncheckedDom checkbox properties are consistent regardless of m
   }
   const result1 = GetMenuItemUncheckedDom.getMenuItemUncheckedDom(menuItem1)
   const result2 = GetMenuItemUncheckedDom.getMenuItemUncheckedDom(menuItem2)
-  expect(result1[0]).toEqual(result2[0])
+  expect(result1[0]).toStrictEqual(result2[0])
 })
